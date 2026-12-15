@@ -1,0 +1,726 @@
+{
+ "light": [
+  {
+   "fg": "ink",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Headings on page",
+   "ratio": 16.47,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Headings in cards",
+   "ratio": 17.8,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Text in inner panels, coach bubble",
+   "ratio": 15.22,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "sunken",
+   "kind": "text",
+   "where": "Text in phone frames, code",
+   "ratio": 14.56,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Body on page",
+   "ratio": 9.98,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Body in cards",
+   "ratio": 10.78,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Body in card footers",
+   "ratio": 9.22,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "sunken",
+   "kind": "text",
+   "where": "Code blocks",
+   "ratio": 8.82,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Captions on page",
+   "ratio": 5.77,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Help text, labels",
+   "ratio": 6.24,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Labels in stats, rows",
+   "ratio": 5.33,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Orange words, H2",
+   "ratio": 5.32,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Table headers, links in cards",
+   "ratio": 5.75,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Row values in phone mock-ups",
+   "ratio": 4.92,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent",
+   "kind": "text",
+   "where": "Primary button, client bubble",
+   "ratio": 6.47,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent-hover",
+   "kind": "text",
+   "where": "Primary button hover",
+   "ratio": 5.23,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-danger",
+   "bg": "danger",
+   "kind": "text",
+   "where": "Destructive button",
+   "ratio": 5.95,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-inverse",
+   "bg": "inverse",
+   "kind": "text",
+   "where": "Tooltip, toast",
+   "ratio": 15.9,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "success",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Positive delta",
+   "ratio": 6.13,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Error text, negative delta",
+   "ratio": 5.95,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "warning",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Warning text",
+   "ratio": 6.36,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "info",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Info text",
+   "ratio": 5.89,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "accent-soft@surface",
+   "kind": "text",
+   "where": "Accent badge",
+   "ratio": 5.12,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "success",
+   "bg": "success-soft@surface",
+   "kind": "text",
+   "where": "Success badge",
+   "ratio": 5.22,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "warning",
+   "bg": "warning-soft@surface",
+   "kind": "text",
+   "where": "Warning badge",
+   "ratio": 5.25,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "bg": "danger-soft@surface",
+   "kind": "text",
+   "where": "Danger badge",
+   "ratio": 5.12,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "info",
+   "bg": "info-soft@surface",
+   "kind": "text",
+   "where": "Info badge",
+   "ratio": 5.11,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Neutral badge",
+   "ratio": 5.33,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "info-soft@canvas",
+   "kind": "text",
+   "where": "Alert title",
+   "ratio": 14.36,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "warning-soft@canvas",
+   "kind": "text",
+   "where": "Alert body (warning)",
+   "ratio": 8.33,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "danger-soft@canvas",
+   "kind": "text",
+   "where": "Alert body (danger)",
+   "ratio": 8.57,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "accent-soft@surface",
+   "kind": "text",
+   "where": "Selected table row",
+   "ratio": 15.85,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "strong",
+   "bg": "surface",
+   "kind": "ui",
+   "where": "Input, checkbox, switch borders",
+   "ratio": 3.3,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "strong",
+   "bg": "canvas",
+   "kind": "ui",
+   "where": "Secondary button border",
+   "ratio": 3.05,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "bg": "canvas",
+   "kind": "ui",
+   "where": "Focus ring on page",
+   "ratio": 5.32,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "bg": "surface",
+   "kind": "ui",
+   "where": "Focus ring in cards",
+   "ratio": 5.75,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "accent-graphic",
+   "bg": "raised",
+   "kind": "ui",
+   "where": "Progress bar fill on its track",
+   "ratio": 3.27,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "accent-graphic",
+   "bg": "surface",
+   "kind": "ui",
+   "where": "Checked checkbox, radio, switch",
+   "ratio": 3.83,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent-graphic",
+   "kind": "ui",
+   "where": "Check mark on checked box",
+   "ratio": 4.65,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "success",
+   "bg": "raised",
+   "kind": "ui",
+   "where": "Success progress fill",
+   "ratio": 5.24,
+   "need": 3,
+   "pass": true
+  }
+ ],
+ "dark": [
+  {
+   "fg": "ink",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Headings on page",
+   "ratio": 15.9,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Headings in cards",
+   "ratio": 14.46,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Text in inner panels, coach bubble",
+   "ratio": 13.06,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "sunken",
+   "kind": "text",
+   "where": "Text in phone frames, code",
+   "ratio": 16.64,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Body on page",
+   "ratio": 11.75,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Body in cards",
+   "ratio": 10.69,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Body in card footers",
+   "ratio": 9.65,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "sunken",
+   "kind": "text",
+   "where": "Code blocks",
+   "ratio": 12.3,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Captions on page",
+   "ratio": 7.36,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Help text, labels",
+   "ratio": 6.7,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Labels in stats, rows",
+   "ratio": 6.05,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "canvas",
+   "kind": "text",
+   "where": "Orange words, H2",
+   "ratio": 6.47,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Table headers, links in cards",
+   "ratio": 5.88,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Row values in phone mock-ups",
+   "ratio": 5.31,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent",
+   "kind": "text",
+   "where": "Primary button, client bubble",
+   "ratio": 6.47,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent-hover",
+   "kind": "text",
+   "where": "Primary button hover",
+   "ratio": 7.69,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-danger",
+   "bg": "danger",
+   "kind": "text",
+   "where": "Destructive button",
+   "ratio": 6.2,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "on-inverse",
+   "bg": "inverse",
+   "kind": "text",
+   "where": "Tooltip, toast",
+   "ratio": 15.9,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "success",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Positive delta",
+   "ratio": 7.17,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Error text, negative delta",
+   "ratio": 5.64,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "warning",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Warning text",
+   "ratio": 9.4,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "info",
+   "bg": "surface",
+   "kind": "text",
+   "where": "Info text",
+   "ratio": 6.78,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "accent-text",
+   "bg": "accent-soft@surface",
+   "kind": "text",
+   "where": "Accent badge",
+   "ratio": 4.62,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "success",
+   "bg": "success-soft@surface",
+   "kind": "text",
+   "where": "Success badge",
+   "ratio": 5.34,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "warning",
+   "bg": "warning-soft@surface",
+   "kind": "text",
+   "where": "Warning badge",
+   "ratio": 6.55,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "bg": "danger-soft@surface",
+   "kind": "text",
+   "where": "Danger badge",
+   "ratio": 4.82,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "info",
+   "bg": "info-soft@surface",
+   "kind": "text",
+   "where": "Info badge",
+   "ratio": 5.09,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "bg": "raised",
+   "kind": "text",
+   "where": "Neutral badge",
+   "ratio": 6.05,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "info-soft@canvas",
+   "kind": "text",
+   "where": "Alert title",
+   "ratio": 12.02,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "warning-soft@canvas",
+   "kind": "text",
+   "where": "Alert body (warning)",
+   "ratio": 8.33,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "danger-soft@canvas",
+   "kind": "text",
+   "where": "Alert body (danger)",
+   "ratio": 10.12,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ink",
+   "bg": "accent-soft@surface",
+   "kind": "text",
+   "where": "Selected table row",
+   "ratio": 11.37,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "strong",
+   "bg": "surface",
+   "kind": "ui",
+   "where": "Input, checkbox, switch borders",
+   "ratio": 3.24,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "strong",
+   "bg": "canvas",
+   "kind": "ui",
+   "where": "Secondary button border",
+   "ratio": 3.56,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "bg": "canvas",
+   "kind": "ui",
+   "where": "Focus ring on page",
+   "ratio": 6.47,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "bg": "surface",
+   "kind": "ui",
+   "where": "Focus ring in cards",
+   "ratio": 5.88,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "accent-graphic",
+   "bg": "raised",
+   "kind": "ui",
+   "where": "Progress bar fill on its track",
+   "ratio": 5.31,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "accent-graphic",
+   "bg": "surface",
+   "kind": "ui",
+   "where": "Checked checkbox, radio, switch",
+   "ratio": 5.88,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "on-accent",
+   "bg": "accent-graphic",
+   "kind": "ui",
+   "where": "Check mark on checked box",
+   "ratio": 6.47,
+   "need": 3,
+   "pass": true
+  },
+  {
+   "fg": "success",
+   "bg": "raised",
+   "kind": "ui",
+   "where": "Success progress fill",
+   "ratio": 6.48,
+   "need": 3,
+   "pass": true
+  }
+ ]
+}

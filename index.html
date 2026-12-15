@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metabolic Mastery design library</title>
+<meta name="claude:search" content="Documentation for the Metabolic Mastery design library: color, type and spacing tokens, and every component (buttons, forms, alerts, cards, tables, badges, tabs, dialogs, toasts, navigation, feedback, chat bubbles) shown in every variant and state, in light and dark side by side, with markup to copy. Built on Tailwind v4 with a dark carbon and orange look. Includes a usage guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/mm.css">
+<style>
+/* Docs-only layout. Uses tokens only. */
+html{scroll-padding-top:80px}
+.doc-head{position:sticky;top:0;z-index:30;background:var(--mm-shadow-topbar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--mm-subtle)}
+.doc-head .in{display:flex;align-items:center;gap:12px;min-height:64px;padding-inline:var(--mm-gutter)}
+.doc-main{padding-inline:var(--mm-gutter);padding-bottom:80px;max-width:1320px}
+.doc-sec{padding-block:48px;border-top:1px solid var(--mm-subtle)}
+.doc-sec>.mm-lead{margin:8px 0 24px}
+.ex{margin-top:28px}
+.ex h3{font:700 var(--mm-text-md)/1.3 var(--mm-font-sans);margin:0}
+.ex>p{margin:4px 0 12px;color:var(--mm-muted);font-size:var(--mm-text-sm);max-width:80ch}
+.panes{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--mm-subtle);border-radius:var(--mm-radius-lg) var(--mm-radius-lg) 0 0;overflow:hidden}
+@media(min-width:80rem){.panes:not(.wide){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pane{background:var(--mm-canvas);color:var(--mm-ink);padding:24px;min-width:0;position:relative}
+.pane+.pane{border-top:1px solid var(--mm-subtle)}
+@media(min-width:80rem){.panes:not(.wide) .pane+.pane{border-top:0;border-left:1px solid var(--mm-subtle)}}
+.pane-label{position:absolute;top:8px;right:12px;font-size:var(--mm-text-xs);color:var(--mm-muted);font-weight:600}
+.code{position:relative;border:1px solid var(--mm-subtle);border-top:0;border-radius:0 0 var(--mm-radius-lg) var(--mm-radius-lg);background:var(--mm-sunken)}
+.code summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 16px;font-weight:600;font-size:var(--mm-text-sm);color:var(--mm-muted)}
+.code summary:hover{color:var(--mm-ink)}
+.code .mm-pre{border:0;border-top:1px solid var(--mm-subtle);border-radius:0;max-height:420px}
+.code .copy{position:absolute;top:4px;right:6px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.swc{border:1px solid var(--mm-subtle);border-radius:12px;overflow:hidden;background:var(--mm-surface)}
+.swc i{display:block;height:44px;border-bottom:1px solid var(--mm-subtle)}
+.swc div{padding:8px 10px;font-size:var(--mm-text-sm)}
+.swc code{font:500 var(--mm-text-xs) var(--mm-font-mono);color:var(--mm-muted);display:block;overflow-wrap:anywhere}
+.demo-box{background:var(--mm-accent-soft);border:1px dashed var(--mm-accent-graphic);border-radius:8px;padding:10px;font-size:var(--mm-text-sm)}
+.spacebar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.spacebar div{display:grid;justify-items:center;gap:4px;font-size:var(--mm-text-xs);color:var(--mm-muted)}
+.spacebar i{display:block;width:16px;background:var(--mm-accent-graphic);border-radius:3px}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding:40px 0 48px}
+@media(min-width:64rem){.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}}
+.skipped{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+</style>
+</head>
+<body>
+<a class="mm-btn mm-btn-primary mm-skip" href="#main">Skip to content</a>
+<div class="mm-layout" id="layout">
+  <div class="mm-sidebar-scrim" data-mm-toggle="layout"></div>
+  <nav class="mm-sidebar" aria-label="Library sections" id="side">
+    <a class="mm-logo" href="#top">Metabolic <span>Mastery</span></a>
+    <div class="mm-side-group">Start</div>
+    <a class="mm-side-link" href="#top" aria-current="page">Overview</a>
+    <a class="mm-side-link" href="#usage">Usage guide</a>
+    <a class="mm-side-link" href="#tokens">Tokens</a>
+    <a class="mm-side-link" href="#contrast">Contrast <span class="mm-badge mm-badge-success mm-badge-sm" id="side-contrast">AA</span></a>
+    <div class="mm-side-group">Components</div>
+    <div id="side-components" style="display:contents"></div>
+  </nav>
+
+  <div>
+    <header class="doc-head">
+      <div class="in">
+        <button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm mm-sidebar-toggle" type="button" data-mm-toggle="layout" aria-controls="side" aria-expanded="false" aria-label="Open sections">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="mm-label">Design library <span class="mm-caption">v1.0 · Tailwind v4</span></span>
+        <fieldset class="mm-segmented" style="margin-left:auto" aria-label="Theme">
+          <label><input type="radio" name="theme" value="system" data-mm-theme checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light" data-mm-theme><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark" data-mm-theme><span>Dark</span></label>
+        </fieldset>
+      </div>
+    </header>
+
+    <main class="doc-main" id="main">
+      <div class="hero" id="top">
+        <div class="mm-stack">
+          <p class="mm-kicker">Metabolic Mastery · design library</p>
+          <h1 class="mm-display">Start every page <span class="mm-accent">from here.</span></h1>
+          <p class="mm-lead">One CSS file and one small script. The carbon and orange look of the Metabolic Mastery pages, turned into tokens and components that work in light and dark, on phones and with a keyboard.</p>
+          <div class="mm-cluster"><a class="mm-btn mm-btn-primary" href="#usage">How to use it</a><a class="mm-btn mm-btn-secondary" href="#c-buttons">See components</a></div>
+        </div>
+        <div class="mm-grid mm-grid-4" style="--mm-grid-min:140px" id="hero-stats"></div>
+      </div>
+
+      <section class="doc-sec" id="usage">
+        <h2 class="mm-h2">Usage guide</h2>
+        <p class="mm-lead">No build step for anyone using the library. Pick the way that matches where you are.</p>
+        <div class="mm-grid mm-grid-2">
+          <div class="mm-card mm-stack">
+            <span class="mm-badge mm-badge-accent" style="justify-self:start;align-self:start">In a Claude artifact</span>
+            <h3 class="mm-h3">Paste the two files in</h3>
+            <p class="mm-body">Artifacts are one file and can't load your own server, so the library goes inside the page. Paste the contents of <code class="mm-code">dist/mm.css</code> into a <code class="mm-code">&lt;style&gt;</code> in the head, and <code class="mm-code">dist/mm.js</code> into a <code class="mm-code">&lt;script&gt;</code> at the end of the body. Keep the Google Fonts link.</p>
+            <p class="mm-caption">Tip for Claude: "Build this page with the Metabolic Mastery library (mm.css and mm.js). Use only mm- classes and the semantic utilities. No new colors."</p>
+          </div>
+          <div class="mm-card mm-stack">
+            <span class="mm-badge mm-badge-info" style="justify-self:start;align-self:start">In a regular project</span>
+            <h3 class="mm-h3">Link the files</h3>
+            <p class="mm-body">Copy <code class="mm-code">dist/</code> into the project (or host it) and link it. Projects that already run Tailwind v4 can import the source instead and get every utility: <code class="mm-code">@import "./mm/src/mm.css";</code></p>
+            <p class="mm-caption">To serve from a CDN, push this folder to a GitHub repo and use jsDelivr's GitHub links. Not done yet; it needs a repo.</p>
+          </div>
+        </div>
+        <div class="ex"><h3>Page skeleton</h3><p>The minimum a new page needs.</p>
+<pre class="mm-pre" id="skeleton"></pre></div>
+        <div class="mm-grid mm-grid-2" style="margin-top:24px">
+          <div class="mm-card mm-stack">
+            <h3 class="mm-h3">Light and dark</h3>
+            <ul class="mm-list">
+              <li>By default the page follows the phone or computer setting.</li>
+              <li>Force one with <code class="mm-code">data-theme="light"</code> or <code class="mm-code">"dark"</code> on <code class="mm-code">&lt;html&gt;</code>, or on any block to theme just that block.</li>
+              <li>An input with <code class="mm-code">data-mm-theme</code> and a value of light, dark or system switches it and remembers the choice.</li>
+            </ul>
+          </div>
+          <div class="mm-card mm-stack">
+            <h3 class="mm-h3">Adding a new component</h3>
+            <ol class="mm-list">
+              <li>Add it to <code class="mm-code">src/components.css</code> as <code class="mm-code">.mm-name</code>, variants as <code class="mm-code">.mm-name-primary</code>, sizes as <code class="mm-code">.mm-name-sm</code>.</li>
+              <li>Use only <code class="mm-code">var(--mm-…)</code> colors. Need a new color? Add it to <code class="mm-code">src/tokens.json</code> with both theme values and a pair in <code class="mm-code">scripts/contrast.mjs</code>.</li>
+              <li>Use real attributes for states: disabled, aria-invalid, aria-busy, aria-selected, aria-current.</li>
+              <li>Touch targets 44px, corners from the radius scale, motion from the duration tokens.</li>
+              <li>Add an example <code class="mm-code">&lt;template&gt;</code> to this page, then run <code class="mm-code">npm run build</code> and <code class="mm-code">node scripts/contrast.mjs</code>.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="ex"><h3>Naming</h3><p>The same words everywhere.</p>
+          <div class="mm-table-wrap"><table class="mm-table mm-table-compact">
+            <thead><tr><th scope="col">Kind</th><th scope="col">Names</th><th scope="col">Used by</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Variant</th><td><code class="mm-code">primary · secondary · ghost · danger · link</code></td><td>Buttons</td></tr>
+              <tr><th scope="row">Tone</th><td><code class="mm-code">accent · success · warning · danger · info</code> (no suffix = neutral)</td><td>Badges, alerts, toasts, dots, progress</td></tr>
+              <tr><th scope="row">Size</th><td><code class="mm-code">sm · (md is default) · lg</code></td><td>Buttons, inputs, badges, avatars, spinners</td></tr>
+              <tr><th scope="row">Colors in Tailwind</th><td><code class="mm-code">bg-canvas bg-surface bg-raised bg-sunken text-ink text-secondary text-muted border-subtle border-strong bg-accent text-accent-text</code></td><td>Any custom layout</td></tr>
+              <tr><th scope="row">Breakpoints</th><td><code class="mm-code">sm 640 · md 768 · lg 1024 · xl 1280</code></td><td>Phone layout is below md</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="ex"><h3>Rules the library follows</h3>
+          <div class="mm-grid mm-grid-3">
+            <div class="mm-callout"><b>Tables scroll sideways</b><span class="mm-caption">On small screens a table keeps its columns and scrolls inside its frame. Add <code class="mm-code">mm-table-pin</code> to keep the first column in view.</span></div>
+            <div class="mm-callout"><b>Dialogs become sheets</b><span class="mm-caption">Below 640px a dialog fills the screen and its buttons stretch.</span></div>
+            <div class="mm-callout"><b>Navigation collapses</b><span class="mm-caption">The top bar folds when it is narrower than 760px, the sidebar below 1024px.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="tokens">
+        <h2 class="mm-h2">Tokens</h2>
+        <p class="mm-lead">Defined once in <code class="mm-code">src/tokens.json</code>. Each color below is read live from the page in both themes, so this list can't drift from the code.</p>
+        <div class="panes wide"><div class="pane" data-theme="light"><span class="pane-label">Light</span><div class="sw" id="sw-light"></div></div></div>
+        <div class="panes wide" style="border-radius:0 0 var(--mm-radius-lg) var(--mm-radius-lg);border-top:0"><div class="pane" data-theme="dark"><span class="pane-label">Dark</span><div class="sw" id="sw-dark"></div></div></div>
+
+        <div class="ex"><h3>Type scale</h3><p>Barlow Condensed extra-bold italic for headlines and big numbers. Inter for everything else.</p>
+          <div class="mm-table-wrap"><table class="mm-table"><thead><tr><th scope="col">Token</th><th scope="col">Sample</th><th scope="col" data-num>Size</th></tr></thead><tbody id="type-rows"></tbody></table></div></div>
+        <div class="mm-grid mm-grid-3" style="margin-top:28px">
+          <div class="mm-card"><h3 class="mm-h4">Spacing · 4px grid</h3><p class="mm-caption" style="margin:4px 0 12px">Tailwind's spacing: p-1 = 4px, p-4 = 16px.</p><div class="spacebar" id="space"></div></div>
+          <div class="mm-card"><h3 class="mm-h4">Radius</h3><p class="mm-caption" style="margin:4px 0 12px">sm chips · md buttons, inputs · lg cards · xl sheets.</p><div class="mm-cluster" id="radii"></div></div>
+          <div class="mm-card"><h3 class="mm-h4">Depth and motion</h3><p class="mm-caption" style="margin:4px 0 12px">Flat by default. Shadows only on things that float.</p><div class="mm-cluster" id="shadows"></div><p class="mm-caption" style="margin-top:14px">Motion: <code class="mm-code">--mm-duration-fast 150ms</code>, <code class="mm-code">--mm-duration-base 250ms</code>. Both drop to zero when the reader asks for reduced motion.</p></div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="contrast">
+        <h2 class="mm-h2">Contrast, measured</h2>
+        <p class="mm-lead" id="contrast-lead">Every text and control color pair the components use, checked by <code class="mm-code">scripts/contrast.mjs</code> against WCAG AA (4.5 for text, 3 for controls).</p>
+        <div class="mm-table-wrap mm-table-wrap-tall" tabindex="0" aria-label="Contrast results"><table class="mm-table mm-table-sticky mm-table-compact mm-table-zebra">
+          <thead><tr><th scope="col">Where</th><th scope="col">Pair</th><th scope="col" data-num>Light</th><th scope="col" data-num>Dark</th><th scope="col" data-num>Needs</th></tr></thead>
+          <tbody id="contrast-rows"><tr class="mm-table-empty"><td colspan="5"><span class="mm-spinner mm-spinner-sm"></span> Loading results…</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <div id="components"></div>
+
+      <section class="doc-sec" id="skipped">
+        <h2 class="mm-h2">Skipped on purpose</h2>
+        <div class="skipped">
+          <div class="mm-card mm-card-dashed"><h3 class="mm-h4">Breadcrumbs</h3><p class="mm-caption">Every Metabolic Mastery page is one level deep. Add when the platform has nested screens.</p></div>
+          <div class="mm-card mm-card-dashed"><h3 class="mm-h4">Pagination</h3><p class="mm-caption">Add when a list in a product passes about 50 rows.</p></div>
+        </div>
+      </section>
+      <p class="mm-caption" style="margin-top:24px">Source: tokens and components extracted from 42 Metabolic Mastery pages (audit, 15 Dec 2026). Sample names and numbers on this page are examples.</p>
+    </main>
+  </div>
+</div>
+
+<!-- ═════════ Component examples. {{id}} becomes a unique id per pane; {{i:name}} is an icon. ═════════ -->
+<div id="ex-src" hidden>
+
+<section data-sec="Typography" data-id="typography" data-lead="Headlines, body, labels, code, lists, quotes and dividers.">
+<template data-title="Headings" data-note="mm-display is the page title. mm-h2 is orange by default; add mm-h2-ink for a plain one.">
+<div class="mm-stack">
+  <p class="mm-kicker">Plan by tranches · week 3</p>
+  <h1 class="mm-display">Eight weeks, one plan</h1>
+  <h2 class="mm-h1">Every client, one screen</h2>
+  <h2 class="mm-h2">What Luis sees on Monday</h2>
+  <h3 class="mm-h3">Daily numbers, logged</h3>
+  <h4 class="mm-h4">Sleep, energy, training</h4>
+</div>
+</template>
+<template data-title="Body text" data-note="Lead for the paragraph under a title. Body for reading. Caption and overline for small labels.">
+<div class="mm-stack">
+  <p class="mm-lead">The assistant asks five questions a day and sends Luis one summary on Sunday.</p>
+  <p class="mm-body">Clients answer by text. Nothing to install. A <a class="mm-link" href="#c-typography">link looks like this</a>, inline code like <code class="mm-code">mm-btn-primary</code>, and <span class="mm-accent">orange words</span> like this.</p>
+  <p class="mm-caption">Updated Sunday 8:00 pm · numbers are examples</p>
+  <p class="mm-overline">Weekly check-in</p>
+  <p class="mm-body" style="max-width:24ch">A very long unbroken word stays inside its box: Supercalifragilisticexpialidociouslyunbreakable.</p>
+</div>
+</template>
+<template data-title="Lists, quote, code, divider">
+<div class="mm-stack">
+  <ul class="mm-list"><li>Weight, every morning</li><li>Sleep hours</li><li>Energy from 1 to 5</li></ul>
+  <ol class="mm-list"><li>Pay</li><li>Short form</li><li>First call</li></ol>
+  <ul class="mm-list mm-list-check"><li>Pago recibido</li><li>Video: qué esperar en 8 semanas</li></ul>
+  <hr class="mm-divider">
+  <blockquote class="mm-quote">I finally see my week like I see my company.<cite>Client, week 4 (example)</cite></blockquote>
+  <pre class="mm-pre">mm.toast({ title: "Check-in saved", tone: "success" })</pre>
+  <hr class="mm-divider mm-divider-dashed">
+</div>
+</template>
+</section>
+
+<section data-sec="Layout" data-id="layout" data-lead="Container, section, stack, cluster and grid. Tailwind utilities work alongside them.">
+<template data-title="Stack, cluster, grid" data-note="mm-grid fills columns automatically. Set --mm-grid-min to change the column width. On a phone it becomes one column.">
+<div class="mm-stack">
+  <div class="mm-stack mm-stack-sm"><div class="demo-box">mm-stack-sm</div><div class="demo-box">8px apart</div></div>
+  <div class="mm-cluster"><div class="demo-box">mm-cluster</div><div class="demo-box">wraps</div><div class="demo-box">when narrow</div></div>
+  <div class="mm-grid mm-grid-3"><div class="demo-box">mm-grid-3</div><div class="demo-box">auto columns</div><div class="demo-box">min 260px</div></div>
+</div>
+</template>
+<template data-title="Page container and section" data-note="mm-container is 1080px; add mm-container-wide for 1240px dashboards.">
+<div class="mm-container" style="padding-inline:0"><section class="mm-section mm-section-tight" style="border-top:1px solid var(--mm-subtle)"><div class="demo-box">.mm-container › .mm-section</div></section></div>
+</template>
+</section>
+
+<section data-sec="Buttons" data-id="buttons" data-lead="Primary is the one orange action on a screen. Everything is at least 44px tall.">
+<template data-title="Variants">
+<div class="mm-cluster">
+  <button class="mm-btn mm-btn-primary" type="button">Apply now</button>
+  <button class="mm-btn mm-btn-secondary" type="button">See the plan</button>
+  <button class="mm-btn" type="button">Default</button>
+  <button class="mm-btn mm-btn-ghost" type="button">Cancel</button>
+  <button class="mm-btn mm-btn-danger" type="button">Remove client</button>
+  <button class="mm-btn mm-btn-link" type="button">Read more</button>
+</div>
+</template>
+<template data-title="Sizes and icons" data-note="Icon-only buttons need an aria-label.">
+<div class="mm-stack">
+  <div class="mm-cluster">
+    <button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Small</button>
+    <button class="mm-btn mm-btn-primary" type="button">Medium</button>
+    <button class="mm-btn mm-btn-primary mm-btn-lg" type="button">Large</button>
+  </div>
+  <div class="mm-cluster">
+    <button class="mm-btn mm-btn-primary" type="button">{{i:plus}} Add client</button>
+    <button class="mm-btn mm-btn-secondary" type="button">Next {{i:arrow}}</button>
+    <button class="mm-btn mm-btn-icon mm-btn-secondary" type="button" aria-label="Search">{{i:search}}</button>
+    <button class="mm-btn mm-btn-icon mm-btn-ghost mm-btn-sm" type="button" aria-label="More options">{{i:more}}</button>
+    <button class="mm-btn mm-btn-icon mm-btn-primary mm-btn-lg" type="button" aria-label="Add">{{i:plus}}</button>
+  </div>
+</div>
+</template>
+<template data-title="States" data-note="Hover and focus: try them with the mouse and Tab. Loading uses aria-busy and keeps the button's width.">
+<div class="mm-cluster">
+  <button class="mm-btn mm-btn-primary" type="button" aria-busy="true"><span>Saving</span></button>
+  <button class="mm-btn mm-btn-secondary" type="button" aria-busy="true"><span>Loading</span></button>
+  <button class="mm-btn mm-btn-primary" type="button" disabled>Disabled</button>
+  <button class="mm-btn mm-btn-secondary" type="button" disabled>Disabled</button>
+  <a class="mm-btn mm-btn-danger" aria-disabled="true" role="link">Link disabled</a>
+</div>
+</template>
+<template data-title="Group, full width, long text">
+<div class="mm-stack">
+  <div class="mm-btn-group" role="group" aria-label="Range"><button class="mm-btn mm-btn-secondary mm-btn-sm" type="button">Week</button><button class="mm-btn mm-btn-secondary mm-btn-sm" type="button">Month</button><button class="mm-btn mm-btn-secondary mm-btn-sm" type="button">8 weeks</button></div>
+  <button class="mm-btn mm-btn-primary mm-btn-block" type="button">Full width on phones</button>
+  <button class="mm-btn mm-btn-secondary" type="button" style="max-width:240px">A long label that has to wrap onto a second line</button>
+</div>
+</template>
+</section>
+
+<section data-sec="Form controls" data-id="forms" data-lead="Inputs are 16px so phones don't zoom. Errors use aria-invalid and aria-describedby.">
+<template data-title="Text input">
+<div class="mm-grid mm-grid-2">
+  <div class="mm-field"><label class="mm-label mm-required" for="{{id}}-name">Full name</label><input class="mm-input" id="{{id}}-name" placeholder="Ana García" aria-describedby="{{id}}-name-h"><p class="mm-help" id="{{id}}-name-h">As it appears on your ID.</p></div>
+  <div class="mm-field"><label class="mm-label" for="{{id}}-mail">Email</label><input class="mm-input" id="{{id}}-mail" type="email" value="ana@example" aria-invalid="true" aria-describedby="{{id}}-mail-e"><p class="mm-error" id="{{id}}-mail-e">Add the part after the @, like example.com.</p></div>
+  <div class="mm-field"><label class="mm-label" for="{{id}}-co">Company</label><input class="mm-input" id="{{id}}-co" value="Locked after payment" disabled></div>
+  <div class="mm-field"><label class="mm-label" for="{{id}}-w">Weight (lb)</label><input class="mm-input mm-input-sm" id="{{id}}-w" inputmode="decimal" value="132"></div>
+</div>
+</template>
+<template data-title="Textarea and select">
+<div class="mm-grid mm-grid-2">
+  <div class="mm-field"><label class="mm-label" for="{{id}}-goal">Your goal</label><textarea class="mm-textarea" id="{{id}}-goal" placeholder="What would make the next 8 weeks a win?"></textarea></div>
+  <div class="mm-stack mm-stack-sm">
+    <div class="mm-field"><label class="mm-label" for="{{id}}-tz">Time zone</label><select class="mm-select" id="{{id}}-tz"><option>Mexico City</option><option>New York</option><option>Madrid</option></select></div>
+    <div class="mm-field"><label class="mm-label" for="{{id}}-pl">Plan</label><select class="mm-select" id="{{id}}-pl" aria-invalid="true" aria-describedby="{{id}}-pl-e"><option value="">Choose one</option><option>Founder seat</option></select><p class="mm-error" id="{{id}}-pl-e">Pick a plan to continue.</p></div>
+    <div class="mm-field"><label class="mm-label" for="{{id}}-ds">Coach</label><select class="mm-select" id="{{id}}-ds" disabled><option>Luis</option></select></div>
+  </div>
+</div>
+</template>
+<template data-title="Checkbox, radio, switch" data-note="The whole row is the click target. Indeterminate is set in script: input.indeterminate = true.">
+<div class="mm-grid mm-grid-3">
+  <fieldset class="mm-fieldset"><legend class="mm-label">Track daily</legend>
+    <label class="mm-check"><input type="checkbox" checked> Weight</label>
+    <label class="mm-check"><input type="checkbox" data-indeterminate> Sleep <small>Some days only</small></label>
+    <label class="mm-check"><input type="checkbox"> Energy</label>
+    <label class="mm-check"><input type="checkbox" disabled> Labs (week 1)</label>
+    <label class="mm-check"><input type="checkbox" aria-invalid="true"> I accept the terms</label>
+  </fieldset>
+  <fieldset class="mm-fieldset"><legend class="mm-label">Reminder time</legend>
+    <label class="mm-radio"><input type="radio" name="{{id}}-r" checked> 7:00 am</label>
+    <label class="mm-radio"><input type="radio" name="{{id}}-r"> 12:00 pm</label>
+    <label class="mm-radio"><input type="radio" name="{{id}}-r"> 8:00 pm</label>
+    <label class="mm-radio"><input type="radio" name="{{id}}-r" disabled> Never</label>
+  </fieldset>
+  <div>
+    <label class="mm-switch"><input type="checkbox" role="switch" checked> WhatsApp reminders</label>
+    <label class="mm-switch"><input type="checkbox" role="switch"> Share progress with the group <small>Only your first name shows</small></label>
+    <label class="mm-switch"><input type="checkbox" role="switch" disabled> Email summary</label>
+  </div>
+</div>
+</template>
+</section>
+
+<section data-sec="Alerts and banners" data-id="alerts" data-lead="Four tones plus accent. The close button removes the alert.">
+<template data-title="Tones">
+<div class="mm-stack mm-stack-sm">
+  <div class="mm-alert" role="status">{{i:info}}<div><p class="mm-alert-title">Check-ins open Sunday</p><p class="mm-alert-body">Clients get one text at 8 pm.</p></div></div>
+  <div class="mm-alert mm-alert-success" role="status">{{i:check}}<div><p class="mm-alert-title">Payment received</p><p class="mm-alert-body">Ana is now in onboarding.</p></div></div>
+  <div class="mm-alert mm-alert-warning" role="status">{{i:alert}}<div><p class="mm-alert-title">3 clients quiet for 7 days</p><p class="mm-alert-body">They turn yellow on the board.</p></div></div>
+  <div class="mm-alert mm-alert-danger" role="alert">{{i:alert}}<div><p class="mm-alert-title">The message did not send</p><p class="mm-alert-body">WhatsApp refused the template. Nothing went out.</p></div></div>
+  <div class="mm-alert mm-alert-accent">{{i:info}}<div><p class="mm-alert-title">New lessons every Monday</p></div></div>
+</div>
+</template>
+<template data-title="Dismissible, with action, long text">
+<div class="mm-stack mm-stack-sm">
+  <div class="mm-alert mm-alert-warning" role="status">{{i:alert}}<div><p class="mm-alert-title">Kit address missing</p><p class="mm-alert-body">We can't ship the welcome kit yet.</p><div class="mm-alert-actions"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Add address</button><button class="mm-btn mm-btn-ghost mm-btn-sm" type="button">Later</button></div></div><button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm mm-alert-close" type="button" aria-label="Dismiss" data-mm-dismiss>{{i:x}}</button></div>
+  <div class="mm-alert" role="status"><div><p class="mm-alert-body">No icon, no title, and a very long sentence that keeps going to show that the text wraps cleanly inside the box without pushing the close button off the edge of a small phone screen.</p></div><button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm mm-alert-close" type="button" aria-label="Dismiss" data-mm-dismiss>{{i:x}}</button></div>
+</div>
+</template>
+<template data-title="Banner and callout" data-note="mm-banner runs edge to edge at the top of a page. mm-callout is the quiet orange-edged note.">
+<div class="mm-stack">
+  <div class="mm-alert mm-alert-accent mm-banner" role="status"><div><p class="mm-alert-body"><b>Concept.</b> This is a design proposal, not the live site.</p></div></div>
+  <div class="mm-callout"><b>Why it matters</b><span class="mm-body">A client who goes quiet for a week rarely comes back on their own.</span></div>
+</div>
+</template>
+</section>
+
+<section data-sec="Cards" data-id="cards" data-lead="Surface, one hairline, 16px corners. Highlight with the orange border, not a fill.">
+<template data-title="Plain, highlight, flow, dashed">
+<div class="mm-grid mm-grid-2">
+  <div class="mm-card"><h3 class="mm-h3">Plain card</h3><p class="mm-body">The default container for a block of content.</p></div>
+  <div class="mm-card mm-card-highlight"><span class="mm-badge mm-badge-solid">Version 1</span><h3 class="mm-h3" style="margin-top:10px">Highlighted</h3><p class="mm-body">For the recommended option.</p></div>
+  <div class="mm-card mm-card-flow"><b>Pay</b><span class="mm-body">QuickBooks today, Stripe with the new company.</span></div>
+  <div class="mm-card mm-card-dashed"><h3 class="mm-h4">Later</h3><p class="mm-caption">Placeholder for something not built yet.</p></div>
+</div>
+</template>
+<template data-title="Header and footer, clickable" data-note="A card that is a link uses an a element, so it works with the keyboard.">
+<div class="mm-grid mm-grid-2">
+  <div class="mm-card mm-card-flush"><div class="mm-card-header"><h3 class="mm-card-title">Ana García</h3><span class="mm-badge mm-badge-success">On track</span></div><div class="mm-card-body"><p class="mm-body">Week 4 of 8 · 19 of 21 days logged.</p></div><div class="mm-card-footer"><span class="mm-caption">Last check-in today</span><button class="mm-btn mm-btn-secondary mm-btn-sm" type="button">Open</button></div></div>
+  <div class="mm-stack mm-stack-sm">
+    <a class="mm-card mm-card-sm" href="#c-cards"><h3 class="mm-h4">Clickable card {{i:arrow}}</h3><p class="mm-caption">Lifts on hover, ring on focus.</p></a>
+    <a class="mm-card mm-card-sm" href="#c-cards" aria-current="true"><h3 class="mm-h4">Selected card</h3><p class="mm-caption">aria-current="true"</p></a>
+    <div class="mm-card mm-card-sm"><h3 class="mm-h4"></h3><p class="mm-caption">Missing title: the card still holds its shape.</p></div>
+  </div>
+</div>
+</template>
+<template data-title="Stat tiles and KPI strip" data-note="The KPI strip is 4 across and folds to 2 on phones. Set --mm-kpis for another count.">
+<div class="mm-stack">
+  <div class="mm-grid mm-grid-4" style="--mm-grid-min:140px">
+    <div class="mm-stat"><span class="mm-stat-value">132 lb</span><span class="mm-stat-label">Weight</span><span class="mm-delta mm-delta-up">−22 lb</span></div>
+    <div class="mm-stat"><span class="mm-stat-value">21.6%</span><span class="mm-stat-label">Body fat</span><span class="mm-delta mm-delta-up">−9.5</span></div>
+    <div class="mm-stat"><span class="mm-stat-value mm-stat-value-ink">7.2 h</span><span class="mm-stat-label">Sleep</span><span class="mm-delta mm-delta-flat">same</span></div>
+    <div class="mm-stat"><span class="mm-stat-value">$1,000,000</span><span class="mm-stat-label">Long numbers wrap</span><span class="mm-delta mm-delta-down">−3 seats</span></div>
+  </div>
+  <div class="mm-kpis"><div class="mm-kpi"><div class="mm-num">8</div><div class="mm-overline">Weeks</div></div><div class="mm-kpi"><div class="mm-num">5</div><div class="mm-overline">Daily questions</div></div><div class="mm-kpi"><div class="mm-num">92%</div><div class="mm-overline">Check-in rate</div></div><div class="mm-kpi"><div class="mm-num">1</div><div class="mm-overline">Call a week</div></div></div>
+</div>
+</template>
+</section>
+
+<section data-sec="Tables" data-id="tables" data-lead="Small screens: the table scrolls sideways inside its frame and the first column stays pinned. This is the one behavior for every table.">
+<template data-title="Sortable, numeric, selectable, pinned first column" data-note="Click a header to sort. Tick a row to select it. Shrink the window: the name column stays put.">
+<div class="mm-table-wrap" tabindex="0" role="region" aria-label="Clients">
+<table class="mm-table mm-table-hover mm-table-pin">
+  <thead><tr>
+    <th scope="col" aria-sort="ascending"><span class="mm-cluster" style="--mm-cluster-gap:12px;flex-wrap:nowrap"><input class="mm-table-check" type="checkbox" data-mm-select-all aria-label="Select all"><button class="mm-sort" type="button">Client</button></span></th>
+    <th scope="col" aria-sort="none"><button class="mm-sort" type="button">Status</button></th>
+    <th scope="col" data-num aria-sort="none"><button class="mm-sort" type="button">Week</button></th>
+    <th scope="col" data-num aria-sort="none"><button class="mm-sort" type="button">Lost (lb)</button></th>
+    <th scope="col" data-num aria-sort="none"><button class="mm-sort" type="button">Check-ins</button></th>
+  </tr></thead>
+  <tbody>
+    <trNone><th scope="row"><label class="mm-cluster" style="--mm-cluster-gap:12px;flex-wrap:nowrap"><input class="mm-table-check" type="checkbox" data-mm-select> Ana García</label></th><td><span class="mm-badge mm-badge-success">On track</span></td><td data-num>4</td><td data-num>22</td><td data-num>19/21</td></tr>
+    <tr aria-selected="true"><th scope="row"><label class="mm-cluster" style="--mm-cluster-gap:12px;flex-wrap:nowrap"><input class="mm-table-check" type="checkbox" data-mm-select checked> Bruno Díaz</label></th><td><span class="mm-badge mm-badge-warning">Quiet 7 days</span></td><td data-num>6</td><td data-num>9.5</td><td data-num>11/35</td></tr>
+    <trNone><th scope="row"><label class="mm-cluster" style="--mm-cluster-gap:12px;flex-wrap:nowrap"><input class="mm-table-check" type="checkbox" data-mm-select> Carla Montes de Oca Villarreal</label></th><td><span class="mm-badge mm-badge-info">Onboarding</span></td><td data-num>1</td><td data-num>0</td><td data-num>2/3</td></tr>
+    <trNone><th scope="row"><label class="mm-cluster" style="--mm-cluster-gap:12px;flex-wrap:nowrap"><input class="mm-table-check" type="checkbox" data-mm-select> Diego Ruiz</label></th><td><span class="mm-badge mm-badge-danger">Payment failed</span></td><td data-num>3</td><td data-num>14</td><td data-num>15/18</td></tr>
+  </tbody>
+</table></div>
+</template>
+<template data-title="Zebra, sticky header, compact" data-note="mm-table-wrap-tall caps the height and mm-table-sticky keeps the header in view while scrolling.">
+<div class="mm-table-wrap mm-table-wrap-tall" style="--mm-table-max:220px" tabindex="0" role="region" aria-label="Daily log">
+<table class="mm-table mm-table-zebra mm-table-sticky mm-table-compact">
+  <thead><tr><th scope="col">Day</th><th scope="col" data-num>Weight</th><th scope="col" data-num>Sleep</th><th scope="col">Trained</th></tr></thead>
+  <tbody>
+    <tr><td>Mon</td><td data-num>134.2</td><td data-num>6.8 h</td><td>Yes</td></tr><tr><td>Tue</td><td data-num>133.9</td><td data-num>7.1 h</td><td>No</td></tr>
+    <tr><td>Wed</td><td data-num>133.4</td><td data-num>7.4 h</td><td>Yes</td></tr><tr><td>Thu</td><td data-num>133.1</td><td data-num>6.9 h</td><td>Yes</td></tr>
+    <tr><td>Fri</td><td data-num>132.8</td><td data-num>7.0 h</td><td>No</td></tr><tr><td>Sat</td><td data-num>132.5</td><td data-num>8.2 h</td><td>Yes</td></tr>
+    <tr><td>Sun</td><td data-num>132.0</td><td data-num>7.5 h</td><td>Rest</td></tr>
+  </tbody>
+  <caption>Example week. Numbers are illustrative.</caption>
+</table></div>
+</template>
+<template data-title="Plain and empty state">
+<div class="mm-table-wrap"><table class="mm-table">
+  <thead><tr><th scope="col">Application</th><th scope="col">Source</th><th scope="col" data-num>Date</th></tr></thead>
+  <tbody><tr class="mm-table-empty"><td colspan="3"><div class="mm-stack mm-stack-sm" style="align-items:center"><strong style="color:var(--mm-ink)">No applications yet</strong><span>They show up here the minute someone applies.</span></div></td></tr></tbody>
+</table></div>
+</template>
+</section>
+
+<section data-sec="Badges and tags" data-id="badges" data-lead="Pills for status. The square uppercase tag is kept for the older pages.">
+<template data-title="Tones, sizes, shapes">
+<div class="mm-stack">
+  <div class="mm-cluster"><span class="mm-badge">Neutral</span><span class="mm-badge mm-badge-accent">Accent</span><span class="mm-badge mm-badge-success">On track</span><span class="mm-badge mm-badge-warning">Waiting</span><span class="mm-badge mm-badge-danger">Leak</span><span class="mm-badge mm-badge-info">Needs input</span></div>
+  <div class="mm-cluster"><span class="mm-badge mm-badge-solid">Version 1</span><span class="mm-badge mm-badge-dashed">Estimate</span><span class="mm-badge mm-badge-success mm-badge-sm">Small</span><span class="mm-badge mm-badge-success mm-badge-lg">Large</span><span class="mm-badge mm-badge-success"><span class="mm-dot mm-dot-success"></span> With dot</span></div>
+  <div class="mm-cluster"><span class="mm-tag">Tag</span><span class="mm-tag mm-tag-accent">Done</span><span class="mm-badge" style="max-width:160px">A very long badge label gets cut with an ellipsis</span></div>
+  <div class="mm-cluster"><span class="mm-dot"></span><span class="mm-dot mm-dot-accent"></span><span class="mm-dot mm-dot-success"></span><span class="mm-dot mm-dot-warning"></span><span class="mm-dot mm-dot-danger"></span><span class="mm-dot mm-dot-info"></span><span class="mm-cluster" style="--mm-cluster-gap:8px"><span class="mm-dot mm-dot-live"></span><span class="mm-label">Live now</span></span></div>
+</div>
+</template>
+</section>
+
+<section data-sec="Tabs and segmented" data-id="tabs" data-lead="Tabs switch panels (arrow keys move between them). Pills jump to sections. Segmented picks one option.">
+<template data-title="Tabs">
+<div>
+  <div class="mm-tabs" role="tablist" aria-label="Client view">
+    <button class="mm-tab" role="tab" id="{{id}}-t1" aria-controls="{{id}}-p1" aria-selected="true">Today</button>
+    <button class="mm-tab" role="tab" id="{{id}}-t2" aria-controls="{{id}}-p2" aria-selected="false">This week <span class="mm-badge mm-badge-accent mm-badge-sm">3</span></button>
+    <button class="mm-tab" role="tab" id="{{id}}-t3" aria-controls="{{id}}-p3" aria-selected="false">8 weeks</button>
+    <button class="mm-tab" role="tab" id="{{id}}-t4" aria-controls="{{id}}-p4" aria-selected="false" disabled>Labs</button>
+  </div>
+  <div class="mm-tabpanel" role="tabpanel" id="{{id}}-p1" aria-labelledby="{{id}}-t1"><p class="mm-body">Five questions, two minutes.</p></div>
+  <div class="mm-tabpanel" role="tabpanel" id="{{id}}-p2" aria-labelledby="{{id}}-t2" hidden><p class="mm-body">Three days logged so far.</p></div>
+  <div class="mm-tabpanel" role="tabpanel" id="{{id}}-p3" aria-labelledby="{{id}}-t3" hidden><p class="mm-body">Week 4 of 8.</p></div>
+  <div class="mm-tabpanel" role="tabpanel" id="{{id}}-p4" aria-labelledby="{{id}}-t4" hidden></div>
+</div>
+</template>
+<template data-title="Section pills and segmented control">
+<div class="mm-stack">
+  <nav class="mm-pills" aria-label="On this page"><a class="mm-pill" href="#c-tabs" aria-current="true">The map</a><a class="mm-pill" href="#c-tabs">The wires</a><a class="mm-pill" href="#c-tabs">Client path</a><a class="mm-pill" href="#c-tabs">Screens</a><a class="mm-pill" href="#c-tabs">Weekly check-in</a><a class="mm-pill" href="#c-tabs">Decisions</a></nav>
+  <fieldset class="mm-segmented" aria-label="Range">
+    <label><input type="radio" name="{{id}}-seg" checked><span>Week</span></label>
+    <label><input type="radio" name="{{id}}-seg"><span>Month</span></label>
+    <label><input type="radio" name="{{id}}-seg"><span>8 weeks</span></label>
+    <label><input type="radio" name="{{id}}-seg" disabled><span>Year</span></label>
+  </fieldset>
+</div>
+</template>
+</section>
+
+<section data-sec="Overlays" data-id="overlays" data-lead="Dialog and drawer use the native dialog element: focus stays inside, Escape closes. On phones the dialog becomes a full-height sheet.">
+<template data-title="Dialog and drawer">
+<div class="mm-cluster">
+  <button class="mm-btn mm-btn-danger" type="button" data-mm-open="{{id}}-confirm">Remove client</button>
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-open="{{id}}-form">Edit goal</button>
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-open="{{id}}-drawer">Open client drawer</button>
+  <dialog class="mm-dialog" id="{{id}}-confirm" aria-labelledby="{{id}}-confirm-t">
+    <div class="mm-dialog-header"><h2 class="mm-dialog-title" id="{{id}}-confirm-t">Remove Bruno Díaz?</h2><button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm" type="button" data-mm-close aria-label="Close">{{i:x}}</button></div>
+    <div class="mm-dialog-body"><p>His check-ins stop tonight. His history stays in the records.</p></div>
+    <div class="mm-dialog-footer"><button class="mm-btn mm-btn-ghost" type="button" data-mm-close>Keep him</button><button class="mm-btn mm-btn-danger" type="button" data-mm-close value="remove">Remove</button></div>
+  </dialog>
+  <dialog class="mm-dialog" id="{{id}}-form" aria-labelledby="{{id}}-form-t">
+    <form method="dialog" style="display:contents">
+    <div class="mm-dialog-header"><h2 class="mm-dialog-title" id="{{id}}-form-t">Edit goal</h2><button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm" type="button" data-mm-close aria-label="Close">{{i:x}}</button></div>
+    <div class="mm-dialog-body mm-stack"><div class="mm-field"><label class="mm-label" for="{{id}}-gw">Goal weight (lb)</label><input class="mm-input" id="{{id}}-gw" inputmode="decimal" value="125"></div><div class="mm-field"><label class="mm-label" for="{{id}}-gn">Note for Luis</label><textarea class="mm-textarea" id="{{id}}-gn"></textarea></div></div>
+    <div class="mm-dialog-footer"><button class="mm-btn mm-btn-ghost" value="cancel">Cancel</button><button class="mm-btn mm-btn-primary" value="save">Save</button></div>
+    </form>
+  </dialog>
+  <dialog class="mm-dialog mm-drawer" id="{{id}}-drawer" aria-labelledby="{{id}}-drawer-t">
+    <div class="mm-dialog-header"><h2 class="mm-dialog-title" id="{{id}}-drawer-t">Ana García</h2><button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm" type="button" data-mm-close aria-label="Close">{{i:x}}</button></div>
+    <div class="mm-dialog-body mm-stack"><div class="mm-grid mm-grid-2" style="--mm-grid-min:120px"><div class="mm-stat"><span class="mm-stat-value">−22 lb</span><span class="mm-stat-label">Since start</span></div><div class="mm-stat"><span class="mm-stat-value">19/21</span><span class="mm-stat-label">Days logged</span></div></div><ul class="mm-list mm-list-check"><li>Kit delivered</li><li>Call booked Thursday</li></ul></div>
+    <div class="mm-dialog-footer"><button class="mm-btn mm-btn-primary" type="button" data-mm-close>Done</button></div>
+  </dialog>
+</div>
+</template>
+<template data-title="Tooltip, popover, menu" data-note="Tooltip shows on hover and focus, Escape hides it. Popover and menu use the native popover attribute; the menu moves with arrow keys.">
+<div class="mm-cluster">
+  <span class="mm-tooltip-wrap"><button class="mm-btn mm-btn-secondary mm-btn-icon" type="button" aria-describedby="{{id}}-tip" aria-label="What is apego">{{i:info}}</button><span class="mm-tooltip" role="tooltip" id="{{id}}-tip">Apego: how closely the client followed the plan this week.</span></span>
+  <button class="mm-btn mm-btn-secondary" type="button" popovertarget="{{id}}-pop" aria-expanded="false">Why yellow?</button>
+  <div class="mm-popover" popover id="{{id}}-pop"><h3 class="mm-h4">Yellow means quiet</h3><p class="mm-caption" style="margin-top:4px">No message from this client in 7 days. Luis gets a nudge.</p></div>
+  <button class="mm-btn mm-btn-secondary" type="button" popovertarget="{{id}}-menu" aria-haspopup="menu" aria-expanded="false">Actions {{i:down}}</button>
+  <div class="mm-popover mm-menu" popover id="{{id}}-menu" role="menu" aria-label="Client actions">
+    <button class="mm-menu-item" role="menuitem" type="button">Send reminder</button>
+    <button class="mm-menu-item" role="menuitem" type="button">Book a call <kbd>B</kbd></button>
+    <button class="mm-menu-item" role="menuitem" type="button" aria-disabled="true">Export (soon)</button>
+    <div class="mm-menu-sep" role="separator"></div>
+    <button class="mm-menu-item mm-menu-item-danger" role="menuitem" type="button">Remove</button>
+  </div>
+</div>
+</template>
+</section>
+
+<section data-sec="Toasts" data-id="toasts" data-lead="Short messages that confirm something happened. They stack bottom-right (full width on phones), pause on hover, and are read by screen readers.">
+<template data-title="Trigger from markup or script" data-note="Script: mm.toast({ title, body, tone: 'success' | 'warning' | 'danger' | 'info', timeout }).">
+<div class="mm-cluster">
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-toast="Check-in saved" data-mm-toast-body="Ana's numbers are in." data-mm-toast-tone="success">Success</button>
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-toast="Template sent for review" data-mm-toast-tone="info">Info</button>
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-toast="2 reminders queued" data-mm-toast-body="They go out at 8 pm." data-mm-toast-tone="warning">Warning</button>
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-toast="Could not reach WhatsApp" data-mm-toast-tone="danger">Danger</button>
+  <button class="mm-btn mm-btn-secondary" type="button" data-mm-toast="Saved">Accent</button>
+</div>
+</template>
+</section>
+
+<section data-sec="Navigation" data-id="navigation" data-lead="Top bar for pages, sidebar for the platform. This page itself uses the sidebar: shrink the window to see it fold.">
+<template data-title="Top bar" data-note="When the bar is narrower than 760px the links fold behind the menu button. It measures its own width, so it folds inside narrow columns too.">
+<header class="mm-topbar" style="position:relative">
+  <div class="mm-container mm-topbar-inner">
+    <a class="mm-logo" href="#c-navigation">Metabolic <span>Mastery</span></a>
+    <span class="mm-topbar-tag">Private coaching for founders</span>
+    <button class="mm-btn mm-btn-ghost mm-btn-icon mm-btn-sm mm-topbar-toggle" type="button" data-mm-toggle aria-expanded="false" aria-label="Menu">{{i:menu}}</button>
+    <nav class="mm-topbar-nav" aria-label="Main"><a href="#c-navigation" aria-current="page">Method</a><a href="#c-navigation">Results</a><a href="#c-navigation">FAQ</a><a class="mm-btn mm-btn-primary mm-btn-sm" href="#c-navigation">Apply</a></nav>
+  </div>
+</header>
+</template>
+<template data-title="Sidebar" data-note="Wrap the page in .mm-layout with a .mm-sidebar and a .mm-sidebar-scrim. Below 1024px it slides in from a menu button with data-mm-toggle. Shown here without the fixed positioning.">
+<nav class="mm-sidebar" aria-label="Platform" style="position:static;translate:none;height:auto;box-shadow:none;width:100%;max-width:280px;border:1px solid var(--mm-subtle);border-radius:var(--mm-radius-lg)">
+  <a class="mm-logo" href="#c-navigation">Metabolic <span>Mastery</span></a>
+  <a class="mm-side-link" href="#c-navigation" aria-current="page">{{i:home}} Today</a>
+  <a class="mm-side-link" href="#c-navigation">{{i:users}} Clients <span class="mm-badge mm-badge-warning mm-badge-sm">3</span></a>
+  <a class="mm-side-link" href="#c-navigation">{{i:chat}} Messages</a>
+  <div class="mm-side-group">Team</div>
+  <a class="mm-side-link" href="#c-navigation">Settings</a>
+</nav>
+</template>
+</section>
+
+<section data-sec="Feedback" data-id="feedback" data-lead="Spinner, skeleton, progress and empty state. Animations stop when the reader asks for reduced motion.">
+<template data-title="Progress" data-note="Use role=progressbar with aria-valuenow. The striped style marks a low or estimated value.">
+<div class="mm-stack">
+  <div class="mm-progress"><div class="mm-progress-head"><span class="mm-label">Program progress</span><span>Week 4 of 10</span></div><div class="mm-progress-track" role="progressbar" aria-label="Program progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="mm-progress-bar" style="--value:40%"></div></div></div>
+  <div class="mm-progress mm-progress-success"><div class="mm-progress-head"><span class="mm-label">Check-in rate</span><span>92%</span></div><div class="mm-progress-track" role="progressbar" aria-label="Check-in rate" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="mm-progress-bar" style="--value:92%"></div></div></div>
+  <div class="mm-progress mm-progress-warning mm-progress-sm"><div class="mm-progress-head"><span class="mm-label">Kit shipping</span><span>60%</span></div><div class="mm-progress-track" role="progressbar" aria-label="Kit shipping" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="mm-progress-bar" style="--value:60%"></div></div></div>
+  <div class="mm-progress mm-progress-low"><div class="mm-progress-head"><span class="mm-label">Sleep, estimated</span><span>35%</span></div><div class="mm-progress-track" role="progressbar" aria-label="Sleep, estimated" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="mm-progress-bar" style="--value:35%"></div></div></div>
+  <div class="mm-progress mm-progress-indeterminate"><div class="mm-progress-head"><span class="mm-label">Syncing</span><span></span></div><div class="mm-progress-track" role="progressbar" aria-label="Syncing"><div class="mm-progress-bar"></div></div></div>
+</div>
+</template>
+<template data-title="Spinner and skeleton">
+<div class="mm-grid mm-grid-2">
+  <div class="mm-cluster"><span class="mm-spinner mm-spinner-sm" role="status" aria-label="Loading"></span><span class="mm-spinner" role="status" aria-label="Loading"></span><span class="mm-spinner mm-spinner-lg" role="status" aria-label="Loading"></span></div>
+  <div class="mm-card mm-card-sm" aria-busy="true" aria-label="Loading client"><div class="mm-cluster"><span class="mm-skeleton mm-skeleton-circle"></span><div style="flex:1"><span class="mm-skeleton mm-skeleton-title"></span><span class="mm-skeleton mm-skeleton-text" style="width:80%"></span></div></div><span class="mm-skeleton mm-skeleton-text"></span><span class="mm-skeleton mm-skeleton-text" style="width:65%"></span></div>
+</div>
+</template>
+<template data-title="Empty state">
+<div class="mm-empty"><span class="mm-empty-icon">{{i:users}}</span><h3>No clients yet</h3><p>When someone pays, they show up here with their onboarding steps.</p><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">{{i:plus}} Add a client by hand</button></div>
+</template>
+</section>
+
+<section data-sec="Avatar and accordion" data-id="avatar" data-lead="Initials or a photo, with an optional status dot. The accordion is the native details element.">
+<template data-title="Avatars">
+<div class="mm-cluster">
+  <span class="mm-avatar mm-avatar-sm">AG</span><span class="mm-avatar">BD</span><span class="mm-avatar mm-avatar-lg mm-avatar-accent">LV</span>
+  <span class="mm-avatar mm-avatar-xl"><img alt="Client photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%2326292c'/%3E%3Ccircle cx='40' cy='32' r='14' fill='%23a4a7aa'/%3E%3Cpath d='M12 80c4-18 16-26 28-26s24 8 28 26z' fill='%23a4a7aa'/%3E%3C/svg%3E"></span>
+  <span class="mm-avatar">CM<span class="mm-dot mm-dot-success" aria-label="Active"></span></span>
+  <span class="mm-avatar">DR<span class="mm-dot mm-dot-warning" aria-label="Quiet"></span></span>
+  <span class="mm-avatar-stack"><span class="mm-avatar mm-avatar-sm">AG</span><span class="mm-avatar mm-avatar-sm">BD</span><span class="mm-avatar mm-avatar-sm">CM</span><span class="mm-avatar mm-avatar-sm mm-avatar-accent">+7</span></span>
+</div>
+</template>
+<template data-title="Accordion">
+<div class="mm-accordion">
+  <details open><summary>Who is this for?</summary><div class="mm-accordion-body">Founders and executives who want their health run like their company.</div></details>
+  <details><summary>How much time a day?</summary><div class="mm-accordion-body">Two minutes for the check-in. One call a week.</div></details>
+  <details><summary>A very long question that wraps onto two lines on a phone so we can see the plus sign stays on the right</summary><div class="mm-accordion-body">It does.</div></details>
+</div>
+</template>
+</section>
+
+<section data-sec="Metabolic Mastery pieces" data-id="mm" data-lead="Built from the source pages: the check-in chat, the step ladder, the phone mock-up and map nodes.">
+<template data-title="Check-in chat" data-note="Coach in gray on the left, client in solid orange on the right. The dashed note holds a translation or comment.">
+<div class="mm-chat">
+  <div class="mm-msg"><span class="mm-msg-time">8:00</span><div class="mm-bubble">Good evening Ana. How many hours did you sleep?</div></div>
+  <div class="mm-msg"><span class="mm-msg-time">8:02</span><div class="mm-bubble mm-bubble-me">7 and a half</div></div>
+  <div class="mm-msg"><span class="mm-msg-time">8:02</span><div class="mm-bubble">Logged. Energy from 1 to 5?<span class="mm-bubble-note">Never gives advice. Only asks and logs.</span></div></div>
+</div>
+</template>
+<template data-title="Step ladder" data-note="aria-current=step marks where the client is now.">
+<ol class="mm-steps">
+  <li class="mm-step mm-step-done"><div><b>Paid</b><small>Payment received</small></div><span class="mm-badge mm-badge-success mm-badge-sm">Done</span></li>
+  <li class="mm-step" aria-current="step"><div><b>Short form</b><small>14 basic questions, 4 minutes</small></div><span class="mm-badge mm-badge-accent mm-badge-sm">Now</span></li>
+  <li class="mm-step"><div><b>First call</b><small>From 18 Jan</small></div><span></span></li>
+</ol>
+</template>
+<template data-title="Phone mock-up and map nodes">
+<div class="mm-grid mm-grid-2">
+  <div class="mm-phone"><div class="mm-phone-head"><span>Welcome</span><span>after payment</span></div><p class="mm-phone-title">You're in</p>
+    <div class="mm-row mm-row-done">Payment received<i>✓</i></div><div class="mm-row">14 basic questions<i>4 min</i></div><div class="mm-row">Address for your kit<i>pending</i></div>
+    <button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Continue</button></div>
+  <div class="mm-stack mm-stack-sm"><div class="mm-node">Instagram, reels and stories<small>Luis's account</small></div><div class="mm-node">Application<small>metabolicmasterycoaching.com</small></div><div class="mm-node">Payment<small>QuickBooks today</small></div></div>
+</div>
+</template>
+</section>
+
+</div>
+
+<script src="dist/mm.js"></script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const icons = {
+  plus: ic('<path d="M12 5v14M5 12h14"/>'), x: ic('<path d="M6 6l12 12M18 6L6 18"/>'), arrow: ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  search: ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'), more: ic('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'),
+  info: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>').replace('<svg', '<svg class="mm-alert-icon"'),
+  check: ic('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>').replace('<svg', '<svg class="mm-alert-icon"'),
+  alert: ic('<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>').replace('<svg', '<svg class="mm-alert-icon"'),
+  down: ic('<path d="M6 9l6 6 6-6"/>'), menu: ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  home: ic('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), users: ic('<circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M16 4a4 4 0 010 8M22 21c-.5-3-2-5-4-5.5"/>'),
+  chat: ic('<path d="M4 5h16v11H9l-5 4z"/>')
+};
+const fill = (html, id) => html.replace(/\{\{i:(\w+)\}\}/g, (m, n) => icons[n] || '').replace(/\{\{id\}\}/g, id);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const dedent = (s) => { const lines = s.replace(/^\n+|\s+$/g, '').split('\n'); const pad = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length)); return lines.map(l => l.slice(pad)).join('\n'); };
+
+/* Build component sections */
+let n = 0;
+const out = $('#components'), side = $('#side-components');
+for (const sec of $$('#ex-src > section')) {
+  const s = document.createElement('section');
+  s.className = 'doc-sec'; s.id = 'c-' + sec.dataset.id;
+  s.innerHTML = `<h2 class="mm-h2">${sec.dataset.sec}</h2><p class="mm-lead">${sec.dataset.lead}</p>`;
+  for (const t of $$('template', sec)) {
+    const src = t.innerHTML, base = 'x' + (++n);
+    const ex = document.createElement('div'); ex.className = 'ex';
+    ex.innerHTML = `<h3>${t.dataset.title}</h3>${t.dataset.note ? `<p>${t.dataset.note}</p>` : ''}
+      <div class="panes"><div class="pane" data-theme="light"><span class="pane-label">Light</span>${fill(src, base + 'l')}</div><div class="pane" data-theme="dark"><span class="pane-label">Dark</span>${fill(src, base + 'd')}</div></div>
+      <details class="code"><summary>Show markup</summary><button class="mm-btn mm-btn-ghost mm-btn-sm copy" type="button">Copy</button><pre class="mm-pre"><code>${esc(dedent(fill(src, sec.dataset.id)))}</code></pre></details>`;
+    s.append(ex);
+  }
+  out.append(s);
+  side.insertAdjacentHTML('beforeend', `<a class="mm-side-link" href="#c-${sec.dataset.id}">${sec.dataset.sec}</a>`);
+}
+$$('[data-indeterminate]').forEach(i => i.indeterminate = true);
+mm.initTabs();
+
+/* Copy buttons: copy the markup even when the details are closed */
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  e.preventDefault();
+  const txt = b.parentElement.querySelector('code').textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector('code')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected, press ⌘C'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+});
+
+/* Skeleton code sample */
+$('#skeleton').textContent = `<!DOCTYPE html>
+<html lang="es">            <!-- add data-theme="dark" or "light" to force a theme -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page title</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mm.css">   <!-- in an artifact: <style> paste dist/mm.css </style> -->
+</head>
+<body>
+  <header class="mm-topbar"><div class="mm-container mm-topbar-inner">
+    <a class="mm-logo" href="#">Metabolic <span>Mastery</span></a>
+  </div></header>
+  <main class="mm-container">
+    <section class="mm-section mm-stack">
+      <p class="mm-kicker">Kicker</p>
+      <h1 class="mm-display">The answer, <span class="mm-accent">in one line.</span></h1>
+      <p class="mm-lead">One or two sentences under it.</p>
+    </section>
+  </main>
+  <script src="mm.js"><\/script>      <!-- in an artifact: <script> paste dist/mm.js <\/script> -->
+</body>
+</html>`;
+
+/* Tokens read live from the page */
+const tokens = ['canvas','surface','raised','sunken','ink','secondary','muted','subtle','strong','accent','accent-hover','accent-text','accent-graphic','on-accent','focus','success','warning','danger','on-danger','info','inverse','on-inverse','accent-soft','success-soft','warning-soft','danger-soft','info-soft'];
+for (const mode of ['light', 'dark']) {
+  const host = $('#sw-' + mode), cs = getComputedStyle(host);
+  host.innerHTML = tokens.map(t => `<div class="swc"><i style="background:var(--mm-${t})"></i><div><b>${t}</b><code>--mm-${t}</code><code>${cs.getPropertyValue('--mm-' + t).trim()}</code></div></div>`).join('');
+}
+const types = [['display','mm-display','Eight weeks, one plan','38–68'],['h1','mm-h1','Every client, one screen','32–52'],['h2','mm-h2','What Luis sees','26–34'],['num','mm-num','92%','44'],['h3','mm-h3','Daily numbers, logged','22'],['lead','mm-lead','Five questions a day, one summary on Sunday.','19'],['body','mm-body','Clients answer by text. Nothing to install.','17'],['base','','Interface text in apps and forms.','16'],['caption','mm-caption','Updated Sunday 8:00 pm','13'],['overline','mm-overline','Weekly check-in','13']];
+$('#type-rows').innerHTML = types.map(t => `<tr><td><code class="mm-code">${t[1] || 'body'}</code></td><td><span class="${t[1]}">${t[2]}</span></td><td data-num>${t[3]} px</td></tr>`).join('');
+$('#space').innerHTML = [1,2,3,4,5,6,8,10,12,16].map(v => `<div><i style="height:${v*4}px"></i>${v*4}</div>`).join('');
+$('#radii').innerHTML = ['sm','md','lg','xl','full'].map(r => `<div style="text-align:center"><div style="width:56px;height:56px;background:var(--mm-accent-soft);border:2px solid var(--mm-accent-graphic);border-radius:var(--mm-radius-${r})"></div><span class="mm-caption">${r}</span></div>`).join('');
+$('#shadows').innerHTML = ['sm','md','lg'].map(s => `<div style="text-align:center"><div style="width:64px;height:48px;background:var(--mm-surface);border-radius:10px;box-shadow:var(--mm-shadow-${s})"></div><span class="mm-caption">${s}</span></div>`).join('');
+
+/* Hero stats */
+const stats = [[$$('#ex-src template').length, 'examples'], [$$('#ex-src > section').length, 'component groups'], ['18 KB', 'CSS, compressed'], ['3 KB', 'JS, compressed']];
+$('#hero-stats').innerHTML = stats.map(s => `<div class="mm-stat"><span class="mm-stat-value">${s[0]}</span><span class="mm-stat-label">${s[1]}</span></div>`).join('');
+
+/* Contrast results from scripts/contrast.mjs */
+fetch('docs/contrast.json').then(r => r.json()).then(c => {
+  const rows = c.light.map((p, i) => ({ ...p, dark: c.dark[i] }));
+  const all = rows.length * 2, pass = rows.filter(r => r.pass).length + rows.filter(r => r.dark.pass).length;
+  const cell = (p) => `<td data-num><span class="mm-badge mm-badge-sm ${p.pass ? 'mm-badge-success' : 'mm-badge-danger'}">${p.ratio.toFixed(2)}</span></td>`;
+  $('#contrast-rows').innerHTML = rows.map(r => `<tr><th scope="row">${esc(r.where)}</th><td><code class="mm-code">${r.fg}</code> on <code class="mm-code">${r.bg}</code></td>${cell(r)}${cell(r.dark)}<td data-num>${r.need}</td></tr>`).join('');
+  $('#contrast-lead').insertAdjacentHTML('beforeend', ` <b class="mm-accent">${pass} of ${all} pass.</b>`);
+}).catch(() => { $('#contrast-rows').innerHTML = '<tr class="mm-table-empty"><td colspan="5">Results file not found. Run node scripts/contrast.mjs.</td></tr>'; });
+
+/* Sidebar: mark the section in view */
+const links = () => $$('#side .mm-side-link');
+const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) links().forEach(l => l.getAttribute('href') === '#' + e.target.id ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current')); }), { rootMargin: '-30% 0px -60% 0px' });
+$$('.doc-sec[id], #top').forEach(s => io.observe(s));
+document.addEventListener('click', (e) => { if (e.target.closest('.mm-side-link') && innerWidth < 1024) { $('#layout').removeAttribute('data-open'); } });
+
+/* Theme control reflects saved choice */
+try { const t = localStorage.getItem('mm-theme'); if (t) { const r = $(`input[name=theme][value=${t}]`); if (r) r.checked = true; } } catch {}
+}
+</script>
+</body>
+</html>

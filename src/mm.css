@@ -1,0 +1,106 @@
+/* Metabolic Mastery design library — build entry.
+   Build: npm run build  →  dist/mm.css (consumers never build). */
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Expose the semantic tokens to Tailwind. Raw palette colors are removed on purpose:
+   only semantic color utilities exist (bg-surface, text-muted, border-subtle, bg-accent…). */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-canvas: var(--mm-canvas);
+  --color-surface: var(--mm-surface);
+  --color-raised: var(--mm-raised);
+  --color-sunken: var(--mm-sunken);
+  --color-ink: var(--mm-ink);
+  --color-secondary: var(--mm-secondary);
+  --color-muted: var(--mm-muted);
+  --color-subtle: var(--mm-subtle);
+  --color-strong: var(--mm-strong);
+  --color-accent: var(--mm-accent);
+  --color-accent-hover: var(--mm-accent-hover);
+  --color-accent-text: var(--mm-accent-text);
+  --color-accent-graphic: var(--mm-accent-graphic);
+  --color-accent-soft: var(--mm-accent-soft);
+  --color-on-accent: var(--mm-on-accent);
+  --color-success: var(--mm-success);
+  --color-success-soft: var(--mm-success-soft);
+  --color-warning: var(--mm-warning);
+  --color-warning-soft: var(--mm-warning-soft);
+  --color-danger: var(--mm-danger);
+  --color-danger-soft: var(--mm-danger-soft);
+  --color-on-danger: var(--mm-on-danger);
+  --color-info: var(--mm-info);
+  --color-info-soft: var(--mm-info-soft);
+  --color-inverse: var(--mm-inverse);
+  --color-on-inverse: var(--mm-on-inverse);
+
+  --font-*: initial;
+  --font-display: var(--mm-font-display);
+  --font-sans: var(--mm-font-sans);
+  --font-mono: var(--mm-font-mono);
+
+  --text-*: initial;
+  --text-xs: var(--mm-text-xs);     --text-xs--line-height: 1.35;
+  --text-sm: var(--mm-text-sm);     --text-sm--line-height: 1.45;
+  --text-base: var(--mm-text-base); --text-base--line-height: 1.55;
+  --text-md: var(--mm-text-md);     --text-md--line-height: 1.55;
+  --text-lg: var(--mm-text-lg);     --text-lg--line-height: 1.55;
+  --text-xl: var(--mm-text-xl);     --text-xl--line-height: 1.25;
+  --text-2xl: var(--mm-text-2xl);   --text-2xl--line-height: 1.1;
+  --text-3xl: var(--mm-text-3xl);   --text-3xl--line-height: 1.05;
+  --text-4xl: var(--mm-text-4xl);   --text-4xl--line-height: 1;
+  --text-display: var(--mm-text-display); --text-display--line-height: 1.02;
+
+  --radius-*: initial;
+  --radius-sm: var(--mm-radius-sm);
+  --radius-md: var(--mm-radius-md);
+  --radius-lg: var(--mm-radius-lg);
+  --radius-xl: var(--mm-radius-xl);
+  --radius-full: var(--mm-radius-full);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--mm-shadow-sm);
+  --shadow-md: var(--mm-shadow-md);
+  --shadow-lg: var(--mm-shadow-lg);
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;  /* 640 */
+  --breakpoint-md: 48rem;  /* 768 — phone layout ends here */
+  --breakpoint-lg: 64rem;  /* 1024 */
+  --breakpoint-xl: 80rem;  /* 1280 */
+
+  --container-page: var(--mm-container);
+  --container-wide: var(--mm-container-wide);
+  --ease-mm: var(--mm-ease);
+}
+
+/* `dark:` follows the same rule as the tokens: forced attribute first, then system preference. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *):not(:where([data-theme="light"], [data-theme="light"] *)) { @slot; }
+  }
+}
+
+@import "./components.css";
+
+/* Utilities shipped in dist/mm.css so consumers without a build step can lay pages out. */
+@source "../index.html";
+@source inline("{sm:,md:,lg:,}{block,inline-block,flex,inline-flex,grid,hidden,contents}");
+@source inline("{sm:,md:,lg:,}grid-cols-{1,2,3,4,5,6,12}");
+@source inline("{sm:,md:,lg:,}col-span-{1,2,3,4,6,12,full}");
+@source inline("{sm:,md:,lg:,}{gap,gap-x,gap-y,p,px,py,pt,pb,pl,pr,m,mx,my,mt,mb,ml,mr}-{0,1,2,3,4,5,6,8,10,12,16,20}");
+@source inline("{sm:,md:,lg:,}{flex-row,flex-col,flex-wrap,flex-1,flex-none,shrink-0,grow}");
+@source inline("{sm:,md:,lg:,}{items-start,items-center,items-end,items-baseline,items-stretch,justify-start,justify-center,justify-end,justify-between,self-start,self-center,self-end}");
+@source inline("{sm:,md:,lg:,}text-{left,center,right}");
+@source inline("{sm:,md:,lg:,}text-{xs,sm,base,md,lg,xl,2xl,3xl,4xl,display}");
+@source inline("{bg,text,border}-{canvas,surface,raised,sunken,ink,secondary,muted,subtle,strong,accent,accent-text,accent-graphic,accent-soft,on-accent,success,success-soft,warning,warning-soft,danger,danger-soft,info,info-soft,inverse,on-inverse,transparent,current}");
+@source inline("{hover:,}{bg-raised,bg-accent-hover,text-ink,text-accent-text,underline}");
+@source inline("{font-display,font-sans,font-mono,font-normal,font-medium,font-semibold,font-bold,font-extrabold,italic,not-italic,uppercase,normal-case,tabular-nums}");
+@source inline("rounded{,-sm,-md,-lg,-xl,-full} shadow-{sm,md,lg} border{,-0,-2,-t,-b,-l,-r}");
+@source inline("{w,h,min-w,min-h}-{0,full,screen,auto,fit} max-w-{page,wide,prose,none,full} mx-auto ml-auto mr-auto");
+@source inline("{relative,absolute,sticky,fixed,static} {top,left,right,bottom,inset}-0 z-{0,10,20,50}");
+@source inline("{overflow-hidden,overflow-auto,overflow-x-auto,truncate,line-clamp-2,line-clamp-3,break-words,whitespace-nowrap,sr-only,not-sr-only,aspect-square,aspect-video,object-cover,list-disc,list-decimal,leading-none,leading-tight,leading-normal}");
+@source inline("space-y-{1,2,3,4,6,8} divide-y divide-subtle opacity-{50,70,100}");

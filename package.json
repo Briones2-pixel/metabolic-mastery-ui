@@ -1,0 +1,23 @@
+{
+  "name": "metabolic-mastery-ui",
+  "version": "1.0.0",
+  "description": "Metabolic Mastery design library: tokens, components, docs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "tokens": "node scripts/gen-tokens.mjs",
+    "css": "tailwindcss -i src/mm.css -o dist/mm.css --minify && tailwindcss -i src/mm.css -o dist/mm.dev.css",
+    "js": "cp src/mm.js dist/mm.js",
+    "build": "npm run tokens && npm run css && npm run js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
