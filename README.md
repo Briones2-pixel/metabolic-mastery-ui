@@ -21,7 +21,14 @@ A prompt that works: *"Build this page with the Metabolic Mastery library (mm.cs
 
 - **Plain HTML:** copy `dist/` into the project and link `mm.css` and `mm.js`.
 - **A project that already uses Tailwind v4:** import the source so every Tailwind utility is available, not only the ones the library ships: `@import "path/to/src/mm.css";`
-- **From a CDN:** push this folder to a GitHub repository and load the files through jsDelivr (`https://cdn.jsdelivr.net/gh/<user>/<repo>@<tag>/dist/mm.css`). This is not set up yet because it needs a repository.
+- **From the CDN (no files to copy):**
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Briones2-pixel/metabolic-mastery-ui@v1.0.0/dist/mm.css">
+<script src="https://cdn.jsdelivr.net/gh/Briones2-pixel/metabolic-mastery-ui@v1.0.0/dist/mm.js"></script>
+```
+
+  The `@v1.0.0` pins the version, so a page never changes under you. To release a change: build, commit, push, then tag the next version (`git tag v1.0.1 && git push origin v1.0.1`) and update the links. Source: https://github.com/Briones2-pixel/metabolic-mastery-ui
 
 Without a build step, only the utilities listed in `src/mm.css` (the `@source inline(...)` lines) are included. Need another one? Add it there and rebuild.
 
