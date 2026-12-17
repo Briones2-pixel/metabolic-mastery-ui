@@ -5,6 +5,7 @@ One CSS file and one small script that give any page the Metabolic Mastery look:
 - `dist/mm.css`: the whole library, minified (about 18 KB compressed).
 - `dist/mm.js`: optional, for dialogs, tabs, menus, toasts, sorting and the theme switch (about 3 KB compressed).
 - `index.html`: the documentation. Every component in every state, light and dark side by side, with markup to copy.
+- `manual/Metabolic-Mastery-UX-UI-Manual.pdf`: the UX/UI design manual (13 pages). The rules, colors, type, layout, parts, page templates and writing guide. Start here if you design or review screens.
 
 ## Use it in a Claude artifact
 
@@ -74,3 +75,5 @@ The contrast check exits with an error if any pair drops below WCAG AA.
 | `src/components.css` | Every component |
 | `src/mm.js` | The optional script |
 | `scripts/contrast.mjs` | The contrast check; writes `docs/contrast.json` |
+| `manual/ux-ui-manual.html` | Source of the design manual. Edit it, then print it to PDF again (Chrome, Letter size, no margins) |
+| `manual/Metabolic-Mastery-UX-UI-Manual.pdf` | The design manual |

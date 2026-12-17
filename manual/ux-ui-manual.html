@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metabolic Mastery · UX/UI Design Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/mm.css">
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #888; }
+.page {
+  width: 8.5in; height: 11in; padding: 0.62in 0.66in 0.7in; position: relative; overflow: hidden;
+  background: var(--mm-canvas); color: var(--mm-ink); font: 400 13px/1.5 var(--mm-font-sans);
+  break-after: page; page-break-after: always; margin: 0 auto;
+}
+@media screen { .page { margin: 24px auto; box-shadow: 0 6px 30px rgb(0 0 0 / .25); } }
+.page p { margin: 0; }
+.ph { display: flex; justify-content: space-between; align-items: baseline; font: 600 10px/1 var(--mm-font-sans); letter-spacing: .02em; color: var(--mm-muted); padding-bottom: 10px; border-bottom: 1px solid var(--mm-subtle); margin-bottom: 26px; }
+.ph b { color: var(--mm-accent-text); font-weight: 700; }
+.pf { position: absolute; left: .66in; right: .66in; bottom: .38in; display: flex; justify-content: space-between; font: 500 10px/1 var(--mm-font-sans); color: var(--mm-muted); }
+.ttl { font: italic 800 46px/0.98 var(--mm-font-display); text-transform: uppercase; margin: 0 0 10px; letter-spacing: .005em; }
+.ttl em { font-style: italic; color: var(--mm-accent-text); }
+.sub { font-size: 15px; line-height: 1.5; color: var(--mm-secondary); max-width: 58ch; margin-bottom: 22px !important; }
+.h { font: 700 14px/1.3 var(--mm-font-sans); margin: 0 0 8px; color: var(--mm-ink); }
+.lbl { font: 700 10px/1.2 var(--mm-font-sans); text-transform: uppercase; letter-spacing: .06em; color: var(--mm-muted); margin-bottom: 8px; }
+.muted { color: var(--mm-muted); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.box { background: var(--mm-surface); border: 1px solid var(--mm-subtle); border-radius: 16px; padding: 16px; }
+.box.tight { padding: 12px; }
+.mt { margin-top: 18px; } .mt-s { margin-top: 10px; }
+.num-dot { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--mm-accent); color: var(--mm-on-accent); font: italic 800 15px/1 var(--mm-font-display); margin-bottom: 8px; }
+.small { font-size: 11.5px; line-height: 1.45; color: var(--mm-muted); }
+.code { font: 500 10.5px/1.55 var(--mm-font-mono); background: var(--mm-sunken); color: var(--mm-ink); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; }
+
+/* cover */
+.cover { display: flex; flex-direction: column; padding: .8in .8in .7in; }
+.cover .bar { display: flex; gap: 6px; margin-bottom: 26px; }
+.cover .bar i { display: block; height: 8px; border-radius: 99px; background: var(--mm-accent); }
+.cover h1 { font: italic 800 108px/.86 var(--mm-font-display); text-transform: uppercase; margin: 0; letter-spacing: -.005em; }
+.cover h1 span { color: var(--mm-accent); display: block; }
+.cover .lead { font-size: 19px; line-height: 1.45; color: var(--mm-secondary); max-width: 32ch; margin-top: 26px; }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; border-top: 1px solid var(--mm-subtle); padding-top: 18px; }
+.cover .meta b { display: block; font: italic 800 26px/1 var(--mm-font-display); text-transform: uppercase; color: var(--mm-ink); }
+.cover .meta span { font-size: 11px; color: var(--mm-muted); }
+.cover .ghost { position: absolute; right: -.35in; top: 3.2in; font: italic 800 330px/.8 var(--mm-font-display); color: var(--mm-raised); z-index: 0; }
+.cover > * { position: relative; z-index: 1; }
+
+/* contents */
+.toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; }
+.toc li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--mm-subtle); break-inside: avoid; font-weight: 600; }
+.toc li b { font: italic 800 17px/1 var(--mm-font-display); color: var(--mm-accent-text); width: 22px; }
+.toc li span { margin-left: auto; color: var(--mm-muted); font-weight: 500; }
+
+/* color */
+.sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--mm-subtle); background: var(--mm-surface); }
+.sw .chip { height: 70px; display: flex; align-items: flex-end; padding: 8px 10px; font: 700 10px/1 var(--mm-font-mono); }
+.sw .info { padding: 8px 10px 10px; }
+.sw .info b { display: block; font-size: 12px; }
+.sw .info span { font: 500 10px/1.4 var(--mm-font-mono); color: var(--mm-muted); }
+.ratio { display: flex; height: 46px; border-radius: 12px; overflow: hidden; }
+.ratio div { display: flex; align-items: center; padding: 0 12px; font: 700 11px/1 var(--mm-font-sans); }
+.status { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--mm-subtle); background: var(--mm-surface); }
+.status .d { width: 14px; height: 14px; border-radius: 99px; flex: none; }
+.status b { font-size: 12px; } .status span { font-size: 11px; color: var(--mm-muted); }
+
+/* type */
+.spec { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--mm-subtle); }
+.spec .k { font: 500 10px/1.4 var(--mm-font-mono); color: var(--mm-muted); }
+.bc { font-family: var(--mm-font-display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: 1; }
+
+/* spacing */
+.sp { display: flex; align-items: flex-end; gap: 10px; }
+.sp div { text-align: center; font: 500 10px/1.2 var(--mm-font-mono); color: var(--mm-muted); }
+.sp i { display: block; background: var(--mm-accent); border-radius: 3px; margin: 0 auto 6px; }
+.rad { display: flex; gap: 12px; }
+.rad div { flex: 1; text-align: center; font-size: 10.5px; color: var(--mm-muted); }
+.rad i { display: block; height: 54px; background: var(--mm-raised); border: 2px solid var(--mm-strong); margin-bottom: 6px; }
+.bp { display: flex; gap: 14px; align-items: flex-end; }
+.bp .dev { border: 2px solid var(--mm-strong); border-radius: 10px; padding: 6px; background: var(--mm-surface); display: grid; gap: 4px; }
+.bp .dev i { display: block; background: var(--mm-raised); border-radius: 3px; min-height: 12px; }
+.bp .dev i.o { background: var(--mm-accent); }
+.bp p { font-size: 10.5px; color: var(--mm-muted); text-align: center; margin-top: 6px !important; }
+
+/* components */
+.comp { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--mm-subtle); }
+.comp:last-child { border-bottom: 0; }
+.comp .demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.comp .use b { display: block; font-size: 13px; margin-bottom: 2px; }
+.comp .use p { font-size: 11.5px; color: var(--mm-muted); line-height: 1.45; }
+.comp .use code { font: 500 10px/1 var(--mm-font-mono); color: var(--mm-accent-text); }
+.page .mm-alert { padding: 10px 12px; }
+.ico { width: 20px; height: 20px; flex: none; }
+
+/* templates (wireframes) */
+.wf { border: 2px solid var(--mm-strong); border-radius: 14px; padding: 10px; background: var(--mm-surface); display: grid; gap: 6px; }
+.wf i { display: block; background: var(--mm-raised); border-radius: 4px; min-height: 10px; }
+.wf i.o { background: var(--mm-accent); }
+.wf i.t { background: var(--mm-ink); height: 10px; width: 60%; }
+.wf i.l { height: 6px; }
+.wf .row { display: grid; gap: 6px; }
+
+/* do / dont */
+.dd { border-radius: 14px; overflow: hidden; border: 1px solid var(--mm-subtle); background: var(--mm-surface); }
+.dd .tag { font: 800 11px/1 var(--mm-font-sans); padding: 8px 12px; text-transform: uppercase; letter-spacing: .05em; }
+.dd.do .tag { background: var(--mm-success-soft); color: var(--mm-success); }
+.dd.no .tag { background: var(--mm-danger-soft); color: var(--mm-danger); }
+.dd .body { padding: 12px; min-height: 64px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dd .why { padding: 0 12px 12px; font-size: 11px; color: var(--mm-muted); }
+.say { font-size: 12.5px; font-weight: 600; }
+.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.check li { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; }
+.check li::before { content: ""; width: 16px; height: 16px; border-radius: 5px; border: 2px solid var(--mm-accent-graphic); flex: none; margin-top: 1px; }
+.flow { display: flex; align-items: stretch; gap: 8px; }
+.flow > div { flex: 1; background: var(--mm-surface); border: 1px solid var(--mm-subtle); border-left: 4px solid var(--mm-accent); border-radius: 10px; padding: 10px; font-size: 11px; color: var(--mm-muted); }
+.flow > div b { display: block; color: var(--mm-ink); font-size: 12px; margin-bottom: 2px; }
+.flow > span { align-self: center; color: var(--mm-accent-text); font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover" data-theme="dark">
+  <div class="ghost">MM</div>
+  <div class="bar"><i style="width:64px"></i><i style="width:26px;opacity:.5"></i><i style="width:12px;opacity:.25"></i></div>
+  <p class="lbl" style="color:var(--mm-accent)">Metabolic Mastery · Luis Villaseñor</p>
+  <h1>UX/UI<span>Design</span>Manual</h1>
+  <p class="lead">One look for every screen we build for Luis's clients. Read it once. Use it every time.</p>
+  <div class="meta">
+    <div><b>v1.0</b><span>December 2026</span></div>
+    <div><b>42 pages</b><span>studied to build it</span></div>
+    <div><b>80 / 80</b><span>color pairs pass contrast (AA)</span></div>
+  </div>
+</section>
+
+<!-- 2 HOW TO USE + RULES -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>00</b> · Start here</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">One brand.<br><em>Six rules.</em></h2>
+  <p class="sub">This manual is the template for everything we design: the client app, Luis's coach board, the website, forms and pages. If a screen follows these six rules, it looks like Metabolic Mastery.</p>
+
+  <div class="g3">
+    <div class="box"><span class="num-dot">1</span><p class="h">Dark is the brand</p><p class="small">Carbon background by default. Light mode follows the phone's setting.</p></div>
+    <div class="box"><span class="num-dot">2</span><p class="h">Orange is a signal</p><p class="small">About 10% of a screen. The main button, progress, the client's own messages.</p></div>
+    <div class="box"><span class="num-dot">3</span><p class="h">Loud titles, quiet text</p><p class="small">Condensed italic capitals for titles. Inter for everything people read.</p></div>
+    <div class="box"><span class="num-dot">4</span><p class="h">Phone first</p><p class="small">Design at 375 px wide first. Then grow to tablet and desktop.</p></div>
+    <div class="box"><span class="num-dot">5</span><p class="h">Use the library first</p><p class="small">If a part already exists, use it. Don't redraw a button or a card.</p></div>
+    <div class="box"><span class="num-dot">6</span><p class="h">Everyone can use it</p><p class="small">Readable contrast, works with a keyboard, tap targets of 44 px or more.</p></div>
+  </div>
+
+  <div class="g2 mt">
+    <div>
+      <p class="lbl">What's inside</p>
+      <ol class="toc">
+        <li><b>01</b>Color<span>3</span></li>
+        <li><b>02</b>Type<span>4</span></li>
+        <li><b>03</b>Space &amp; layout<span>5</span></li>
+        <li><b>04</b>Actions &amp; feedback<span>6</span></li>
+        <li><b>05</b>Forms &amp; data<span>7</span></li>
+        <li><b>06</b>Coaching parts<span>8</span></li>
+        <li><b>07</b>Page templates<span>9</span></li>
+        <li><b>08</b>Words on screen<span>10</span></li>
+        <li><b>09</b>Do &amp; don't<span>11</span></li>
+        <li><b>10</b>Accessibility<span>12</span></li>
+        <li><b>11</b>For developers<span>13</span></li>
+      </ol>
+    </div>
+    <div>
+      <p class="lbl">Who uses it</p>
+      <div class="mm-stack mm-stack-sm">
+        <div class="status"><span class="d" style="background:var(--mm-accent)"></span><div><b>Luis</b><br><span>Checks that a screen feels like the brand.</span></div></div>
+        <div class="status"><span class="d" style="background:var(--mm-info)"></span><div><b>Designers</b><br><span>Start every page from these rules and parts.</span></div></div>
+        <div class="status"><span class="d" style="background:var(--mm-success)"></span><div><b>Developers (Bryan)</b><br><span>Build with the library. Page 13 has the code.</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Start here</span><span>2</span></div>
+</section>
+
+<!-- 3 COLOR -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>01</b> · Color</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Carbon, paper<br><em>and one orange.</em></h2>
+  <p class="sub">Every color has a job. Use the job name in code (like <b>accent</b> or <b>muted</b>), never a raw hex value. Then dark and light mode work by themselves.</p>
+
+  <p class="lbl">How much of each, on a typical screen</p>
+  <div class="ratio" data-theme="dark">
+    <div style="flex:62;background:var(--mm-canvas);color:var(--mm-muted)">Canvas 60%</div>
+    <div style="flex:28;background:var(--mm-surface);color:var(--mm-ink);border-left:1px solid var(--mm-subtle)">Cards &amp; text 30%</div>
+    <div style="flex:10;background:var(--mm-accent);color:var(--mm-on-accent)">10%</div>
+  </div>
+
+  <div class="g2 mt">
+    <div>
+      <p class="lbl">Dark · the brand</p>
+      <div class="g3" data-theme="dark" style="background:transparent">
+        <div class="sw"><div class="chip" style="background:var(--mm-canvas);color:var(--mm-muted)">Canvas</div><div class="info"><b>Page</b><span>#16181A</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-surface);color:var(--mm-muted)">Surface</div><div class="info"><b>Cards</b><span>#1E2123</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-accent);color:var(--mm-on-accent)">Accent</div><div class="info"><b>Orange</b><span>#F37A2B</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-ink);color:var(--mm-canvas)">Ink</div><div class="info"><b>Titles</b><span>#F3F2EF</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-muted);color:var(--mm-canvas)">Muted</div><div class="info"><b>Labels</b><span>#A4A7AA</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-raised);color:var(--mm-muted)">Raised</div><div class="info"><b>Inner panels</b><span>#26292C</span></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="lbl">Light · follows the phone</p>
+      <div class="g3">
+        <div class="sw"><div class="chip" style="background:var(--mm-canvas);color:var(--mm-muted)">Canvas</div><div class="info"><b>Page</b><span>#F7F6F3</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-surface);color:var(--mm-muted)">Surface</div><div class="info"><b>Cards</b><span>#FFFFFF</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-accent-text);color:#fff">Orange text</div><div class="info"><b>Orange words</b><span>#A84A0C</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-ink);color:var(--mm-canvas)">Ink</div><div class="info"><b>Titles</b><span>#16181A</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-muted);color:var(--mm-canvas)">Muted</div><div class="info"><b>Labels</b><span>#5D6166</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--mm-accent);color:var(--mm-on-accent)">Accent</div><div class="info"><b>Fills only</b><span>#F37A2B</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lbl mt">Status colors · always with a word, never color alone</p>
+  <div class="g4">
+    <div class="status"><span class="d" style="background:var(--mm-success)"></span><div><b>Success</b><br><span>Done, on track</span></div></div>
+    <div class="status"><span class="d" style="background:var(--mm-warning)"></span><div><b>Warning</b><br><span>Waiting, check it</span></div></div>
+    <div class="status"><span class="d" style="background:var(--mm-danger)"></span><div><b>Danger</b><br><span>Problem, delete</span></div></div>
+    <div class="status"><span class="d" style="background:var(--mm-info)"></span><div><b>Info</b><br><span>Needs input</span></div></div>
+  </div>
+
+  <div class="mm-alert mm-alert-warning mt" role="note"><div><p class="mm-alert-title">One rule people forget</p><p class="mm-alert-body">On light backgrounds, orange <b>words</b> use #A84A0C. Bright orange #F37A2B is too faint for text there. It stays for buttons and bars.</p></div></div>
+  <div class="pf"><span>Color</span><span>3</span></div>
+</section>
+
+<!-- 4 TYPE -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>02</b> · Type</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Two fonts.<br><em>Clear jobs.</em></h2>
+  <p class="sub">Barlow Condensed shouts. Inter explains. Never swap them.</p>
+
+  <div class="g2">
+    <div class="box" data-theme="dark" style="background:var(--mm-canvas);border-color:var(--mm-subtle)">
+      <p class="lbl" style="color:var(--mm-accent)">Barlow Condensed · 800 italic · capitals</p>
+      <p class="bc" style="font-size:56px;color:var(--mm-ink)">Aa Bb 123</p>
+      <p class="small" style="margin-top:8px">Big titles, section titles, big numbers. Short phrases only.</p>
+    </div>
+    <div class="box">
+      <p class="lbl">Inter · 400 / 600 / 700</p>
+      <p style="font:600 50px/1 var(--mm-font-sans);letter-spacing:-.02em">Aa Bb 123</p>
+      <p class="small" style="margin-top:8px">Body text, labels, buttons, tables, forms. Everything people read.</p>
+    </div>
+  </div>
+
+  <p class="lbl mt">The scale</p>
+  <div class="spec"><span class="k">Display · 38–68 px<br>.mm-display</span><span class="bc" style="font-size:52px">Cambia tu metabolismo</span></div>
+  <div class="spec"><span class="k">H1 · 32–52 px<br>.mm-h1</span><span class="bc" style="font-size:38px">8 semanas con Luis</span></div>
+  <div class="spec"><span class="k">H2 · 26–34 px<br>.mm-h2 (orange)</span><span class="bc" style="font-size:30px;color:var(--mm-accent-text)">Tu progreso</span></div>
+  <div class="spec"><span class="k">H3 · 22 px<br>.mm-h3</span><span style="font:700 22px/1.25 var(--mm-font-sans)">Check-in de hoy</span></div>
+  <div class="spec"><span class="k">Lead · 19 px<br>.mm-lead</span><span style="font-size:19px;color:var(--mm-secondary);line-height:1.45">Un programa privado para bajar grasa sin perder músculo.</span></div>
+  <div class="spec"><span class="k">Body · 16 px<br>.mm-body</span><span style="font-size:16px;color:var(--mm-secondary)">Registra tu peso cada mañana, antes de desayunar.</span></div>
+  <div class="spec"><span class="k">Label · 13 px<br>.mm-label</span><span style="font:600 13px/1.3 var(--mm-font-sans)">Horas de sueño</span></div>
+  <div class="spec"><span class="k">Number · 44 px<br>.mm-num</span><span class="bc" style="font-size:44px;text-transform:none">−22 lb</span></div>
+
+  <div class="g3 mt">
+    <div class="box tight"><p class="h">Lines stay short</p><p class="small">60 to 75 letters per line for reading text.</p></div>
+    <div class="box tight"><p class="h">Body never in capitals</p><p class="small">Capitals only belong to Barlow titles.</p></div>
+    <div class="box tight"><p class="h">16 px minimum</p><p class="small">For anything a client reads on the phone.</p></div>
+  </div>
+  <div class="pf"><span>Type</span><span>4</span></div>
+</section>
+
+<!-- 5 SPACE & LAYOUT -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>03</b> · Space &amp; layout</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Everything sits<br><em>on a 4 px grid.</em></h2>
+  <p class="sub">Spacing, corners and screen sizes come from a short fixed list. If a number isn't on this page, don't use it.</p>
+
+  <div class="g2">
+    <div class="box">
+      <p class="lbl">Spacing steps (px)</p>
+      <div class="sp">
+        <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div>
+      </div>
+      <p class="small mt-s">8–16 inside a card. 24–32 between cards. 48–64 between page sections.</p>
+    </div>
+    <div class="box">
+      <p class="lbl">Corners</p>
+      <div class="rad">
+        <div><i style="border-radius:6px"></i>6 · chips</div>
+        <div><i style="border-radius:10px"></i>10 · buttons</div>
+        <div><i style="border-radius:16px"></i>16 · cards</div>
+        <div><i style="border-radius:22px"></i>22 · sheets</div>
+        <div><i style="border-radius:999px"></i>pill · badges</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box mt">
+    <p class="lbl">Three screen sizes we check · design the phone first</p>
+    <div class="bp">
+      <div style="width:110px"><div class="dev" style="height:190px;grid-template-rows:14px 40px 1fr 1fr 22px"><i></i><i class="t" style="background:var(--mm-ink);height:auto"></i><i></i><i></i><i class="o"></i></div><p><b>375</b> phone<br>1 column</p></div>
+      <div style="width:200px"><div class="dev" style="height:240px;grid-template-columns:1fr 1fr;grid-template-rows:14px 50px 1fr 1fr"><i style="grid-column:span 2"></i><i style="grid-column:span 2;background:var(--mm-ink)"></i><i></i><i></i><i></i><i class="o" style="max-height:24px;align-self:end"></i></div><p><b>768</b> tablet<br>2 columns</p></div>
+      <div style="flex:1"><div class="dev" style="height:280px;grid-template-columns:90px repeat(4,1fr);grid-template-rows:14px 50px 60px 1fr"><i style="grid-column:span 5"></i><i style="grid-row:span 3"></i><i style="grid-column:span 4;background:var(--mm-ink)"></i><i></i><i></i><i></i><i class="o"></i><i style="grid-column:span 4"></i></div><p><b>1280</b> desktop · side menu, 12-column grid, content max 1080 px</p></div>
+    </div>
+  </div>
+
+  <div class="g3 mt">
+    <div class="box tight"><p class="h">44 px tap targets</p><p class="small">Every button and link a thumb touches.</p></div>
+    <div class="box tight"><p class="h">Page edges</p><p class="small">16 px on phones, up to 28 px on desktop.</p></div>
+    <div class="box tight"><p class="h">Orange edge</p><p class="small">A 4 px orange left border marks a step or a key note.</p></div>
+  </div>
+  <div class="pf"><span>Space &amp; layout</span><span>5</span></div>
+</section>
+
+<!-- 6 ACTIONS & FEEDBACK -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>04</b> · Actions &amp; feedback</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">One orange button<br><em>per screen.</em></h2>
+  <p class="sub">These are the real library parts. Left: how it looks. Right: when to use it and its class name.</p>
+
+  <div class="comp"><div class="demo"><button class="mm-btn mm-btn-primary" type="button">Guardar check-in</button><button class="mm-btn mm-btn-secondary" type="button">Ver semana</button><button class="mm-btn mm-btn-ghost" type="button">Cancelar</button></div>
+    <div class="use"><b>Buttons</b><p>Primary is the one main action. Secondary for other actions. Ghost for "cancel" and quiet links.</p><code>.mm-btn-primary · -secondary · -ghost</code></div></div>
+  <div class="comp"><div class="demo"><button class="mm-btn mm-btn-danger" type="button">Borrar registro</button><button class="mm-btn mm-btn-primary" type="button" disabled>Guardar</button><button class="mm-btn mm-btn-primary" type="button" aria-busy="true">Guardando</button></div>
+    <div class="use"><b>Danger, off and busy</b><p>Red only for deleting. Use the real <code>disabled</code> and <code>aria-busy</code> attributes for states.</p><code>.mm-btn-danger · [disabled] · [aria-busy]</code></div></div>
+  <div class="comp"><div class="demo"><span class="mm-badge mm-badge-success">Al día</span><span class="mm-badge mm-badge-warning">7 días sin registro</span><span class="mm-badge mm-badge-danger">Pago fallido</span><span class="mm-badge mm-badge-info">Falta dato</span><span class="mm-badge mm-badge-accent">Nuevo</span></div>
+    <div class="use"><b>Badges</b><p>A short status word on a card or row. Always a word, not only a color.</p><code>.mm-badge-success · -warning · -danger · -info</code></div></div>
+  <div class="comp"><div class="demo" style="display:block"><div class="mm-alert mm-alert-success" role="status"><div><p class="mm-alert-title">Pago recibido</p><p class="mm-alert-body">Ana ya está en onboarding.</p></div></div></div>
+    <div class="use"><b>Alerts</b><p>A message about the whole page. One line of title, one line of detail.</p><code>.mm-alert-success · -warning · -danger</code></div></div>
+  <div class="comp"><div class="demo" style="display:block;width:100%"><div class="mm-progress"><div class="mm-progress-head"><span class="mm-label">Semana 4 de 8</span><span>50%</span></div><div class="mm-progress-track" role="progressbar" aria-label="Programa" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div class="mm-progress-bar" style="--value:50%"></div></div></div></div>
+    <div class="use"><b>Progress</b><p>How far along: program weeks, check-in rate, a goal. Always show the number too.</p><code>.mm-progress · --value</code></div></div>
+  <div class="comp"><div class="demo"><span class="mm-spinner" role="status" aria-label="Cargando"></span><div class="mm-skeleton mm-skeleton-text" style="width:160px"></div><div class="mm-toast mm-toast-success" style="position:static">Check-in guardado</div></div>
+    <div class="use"><b>Loading and toasts</b><p>Spinner for short waits, gray blocks for loading lists. Toast confirms a save, then leaves.</p><code>.mm-spinner · .mm-skeleton · MM.toast()</code></div></div>
+  <div class="pf"><span>Actions &amp; feedback</span><span>6</span></div>
+</section>
+
+<!-- 7 FORMS & DATA -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>05</b> · Forms &amp; data</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Ask little.<br><em>Show numbers big.</em></h2>
+  <p class="sub">Forms ask one thing at a time with a clear label. Data shows the number first and the label under it.</p>
+
+  <div class="g2">
+    <div class="box mm-stack">
+      <p class="lbl">Fields · label on top, help below</p>
+      <div class="mm-field"><label class="mm-label mm-required" for="f1">Nombre completo</label><input class="mm-input" id="f1" value="Ana García"><p class="mm-help">Como aparece en tu identificación.</p></div>
+      <div class="mm-field"><label class="mm-label" for="f2">Correo</label><input class="mm-input" id="f2" value="ana@gmail" aria-invalid="true"><p class="mm-error">Falta el final, como gmail.com.</p></div>
+      <label class="mm-switch"><input type="checkbox" role="switch" checked> Recordatorios por WhatsApp</label>
+      <label class="mm-check"><input type="checkbox" checked> Acepto compartir mis registros con Luis</label>
+    </div>
+    <div class="mm-stack">
+      <div class="box">
+        <p class="lbl">Stat cards · number first</p>
+        <div class="g2" style="gap:10px">
+          <div class="mm-stat"><span class="mm-stat-value">132 lb</span><span class="mm-stat-label">Peso</span><span class="mm-delta mm-delta-up">−22 lb</span></div>
+          <div class="mm-stat"><span class="mm-stat-value">21.6%</span><span class="mm-stat-label">Grasa</span><span class="mm-delta mm-delta-up">−9.5</span></div>
+        </div>
+      </div>
+      <div class="box">
+        <p class="lbl">Tabs · switch views on one screen</p>
+        <div class="mm-tabs" role="tablist" aria-label="Vista"><button class="mm-tab" role="tab" aria-selected="true">Hoy</button><button class="mm-tab" role="tab" aria-selected="false">Semana</button><button class="mm-tab" role="tab" aria-selected="false">8 semanas</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box mt">
+    <p class="lbl">Tables · for Luis's board, not for clients on phones</p>
+    <div class="mm-table-wrap"><table class="mm-table mm-table-compact">
+      <thead><tr><th>Cliente</th><th>Semana</th><th>Registros</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Ana García</td><td>4 de 8</td><td class="mm-num" style="font-size:14px">19 / 21</td><td><span class="mm-badge mm-badge-success mm-badge-sm">Al día</span></td></tr>
+        <tr><td>Carlos Ruiz</td><td>2 de 8</td><td class="mm-num" style="font-size:14px">6 / 14</td><td><span class="mm-badge mm-badge-warning mm-badge-sm">Revisar</span></td></tr>
+        <tr><td>María López</td><td>7 de 8</td><td class="mm-num" style="font-size:14px">47 / 49</td><td><span class="mm-badge mm-badge-success mm-badge-sm">Al día</span></td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="g3 mt">
+    <div class="box tight"><p class="h">Labels always visible</p><p class="small">Never use the placeholder as the label.</p></div>
+    <div class="box tight"><p class="h">Errors say the fix</p><p class="small">"Falta el final" beats "Correo inválido".</p></div>
+    <div class="box tight"><p class="h">Units on every number</p><p class="small">lb, %, horas. Never a bare number.</p></div>
+  </div>
+  <div class="pf"><span>Forms &amp; data</span><span>7</span></div>
+</section>
+
+<!-- 8 COACHING PARTS -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>06</b> · Coaching parts</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Parts made for<br><em>this program.</em></h2>
+  <p class="sub">These are unique to Metabolic Mastery. Use them for the client's phone screens and the onboarding path.</p>
+
+  <div class="g2">
+    <div data-theme="dark" style="background:var(--mm-canvas);border-radius:22px;padding:18px">
+      <div class="mm-phone"><div class="mm-phone-head"><span>Bienvenida</span><span>después del pago</span></div><p class="mm-phone-title">Ya estás dentro</p>
+        <div class="mm-row mm-row-done">Pago recibido<i>✓</i></div><div class="mm-row">14 preguntas básicas<i>4 min</i></div><div class="mm-row">Dirección para tu kit<i>pendiente</i></div>
+        <button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Continuar</button></div>
+      <p class="small" style="margin-top:10px">Phone frame <code style="color:var(--mm-accent)">.mm-phone</code> · for mock-ups and real screens.</p>
+    </div>
+    <div class="mm-stack">
+      <div class="box" data-theme="dark" style="background:var(--mm-canvas)">
+        <p class="lbl" style="color:var(--mm-accent)">Check-in chat · .mm-chat</p>
+        <div class="mm-chat">
+          <div class="mm-msg"><span class="mm-msg-time">8:00</span><div class="mm-bubble">Buenas noches Ana. ¿Cuántas horas dormiste?</div></div>
+          <div class="mm-msg"><span class="mm-msg-time">8:02</span><div class="mm-bubble mm-bubble-me">7 y media</div></div>
+          <div class="mm-msg"><span class="mm-msg-time">8:02</span><div class="mm-bubble">Anotado. ¿Energía del 1 al 5?</div></div>
+        </div>
+        <p class="small" style="margin-top:8px">Client's messages are orange. The assistant only asks and records. It never gives advice.</p>
+      </div>
+      <div class="box">
+        <p class="lbl">Step ladder · .mm-steps</p>
+        <ol class="mm-steps">
+          <li class="mm-step mm-step-done"><div><b>Pago</b><small>Recibido</small></div><span class="mm-badge mm-badge-success mm-badge-sm">Listo</span></li>
+          <li class="mm-step" aria-current="step"><div><b>Formulario corto</b><small>14 preguntas, 4 minutos</small></div><span class="mm-badge mm-badge-accent mm-badge-sm">Ahora</span></li>
+          <li class="mm-step"><div><b>Primera llamada</b><small>Con Luis</small></div><span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <p class="lbl mt">Flow cards · show a path in order</p>
+  <div class="flow">
+    <div><b>Instagram</b>Reels y stories</div><span>›</span>
+    <div><b>Solicitud</b>Formulario web</div><span>›</span>
+    <div><b>Llamada</b>Con Luis</div><span>›</span>
+    <div><b>Pago</b>Programa privado</div><span>›</span>
+    <div><b>8 semanas</b>Check-ins diarios</div>
+  </div>
+  <div class="pf"><span>Coaching parts</span><span>8</span></div>
+</section>
+
+<!-- 9 PAGE TEMPLATES -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>07</b> · Page templates</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Start every page<br><em>from one of three.</em></h2>
+  <p class="sub">Almost every screen we build is one of these. Pick the closest, then fill it with library parts.</p>
+
+  <div class="g3" style="align-items:start">
+    <div>
+      <div class="wf" style="width:150px;margin:0 auto;border-radius:22px;padding:12px">
+        <i class="l" style="width:40%"></i><i class="t"></i><i style="height:60px"></i><i style="height:26px"></i><i style="height:26px"></i><i style="height:26px"></i><i class="o" style="height:22px;border-radius:8px"></i>
+      </div>
+      <p class="h mt">A · Client phone screen</p>
+      <p class="small">Check-in, progress, onboarding. One column, one job, one orange button at the bottom within thumb reach.</p>
+      <p class="small mt-s"><b>Parts:</b> phone, rows, stat, chat, progress, primary button.</p>
+    </div>
+    <div>
+      <div class="wf" style="grid-template-columns:34px 1fr;height:208px">
+        <i style="grid-row:span 4"></i>
+        <i class="t" style="width:50%"></i>
+        <div class="row" style="grid-template-columns:repeat(4,1fr)"><i style="height:34px"></i><i style="height:34px"></i><i style="height:34px"></i><i class="o" style="height:34px"></i></div>
+        <div class="row"><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i></div>
+      </div>
+      <p class="h mt">B · Coach board</p>
+      <p class="small">Luis's view of all clients. Side menu, 4 numbers on top, a table of clients below.</p>
+      <p class="small mt-s"><b>Parts:</b> sidebar, KPI strip, table, badges, tabs.</p>
+    </div>
+    <div>
+      <div class="wf" style="height:208px">
+        <i class="l" style="width:30%"></i><i class="t" style="width:85%;height:18px"></i><i class="l" style="width:70%"></i><i class="o" style="width:40%;height:16px;border-radius:6px"></i>
+        <div class="row" style="grid-template-columns:1fr 1fr 1fr"><i style="height:40px"></i><i style="height:40px"></i><i style="height:40px"></i></div>
+        <i style="height:36px"></i>
+      </div>
+      <p class="h mt">C · Website &amp; application</p>
+      <p class="small">Big Barlow title, one line of promise, one button. Then proof, then the form.</p>
+      <p class="small mt-s"><b>Parts:</b> top bar, display title, cards, quote, fields.</p>
+    </div>
+  </div>
+
+  <div class="box mt">
+    <p class="lbl">Order of every page, top to bottom</p>
+    <div class="flow">
+      <div><b>1 · Title</b>What this page is</div><span>›</span>
+      <div><b>2 · Key number</b>Or the one thing to do</div><span>›</span>
+      <div><b>3 · Details</b>Cards, rows, table</div><span>›</span>
+      <div><b>4 · Action</b>One orange button</div>
+    </div>
+  </div>
+  <div class="pf"><span>Page templates</span><span>9</span></div>
+</section>
+
+<!-- 10 WORDS -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>08</b> · Words on screen</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Write like Luis<br><em>talks to a client.</em></h2>
+  <p class="sub">Spanish, "tú", short and direct. The screen tells people what happened and what to do next.</p>
+
+  <div class="g2">
+    <div class="dd do"><div class="tag">Say</div><div class="body"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Guardar check-in</button></div><p class="why">Buttons name the action.</p></div>
+    <div class="dd no"><div class="tag">Don't say</div><div class="body"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Enviar</button></div><p class="why">"Enviar" what? The client has to guess.</p></div>
+    <div class="dd do"><div class="tag">Say</div><div class="body"><p class="say">Falta el final del correo, como gmail.com.</p></div><p class="why">Errors say how to fix it.</p></div>
+    <div class="dd no"><div class="tag">Don't say</div><div class="body"><p class="say">Error 422: formato inválido.</p></div><p class="why">Codes and blame scare people.</p></div>
+    <div class="dd do"><div class="tag">Say</div><div class="body"><p class="say">Anotado. Tu promedio de sueño esta semana: 7.1 h.</p></div><p class="why">The assistant records and shows numbers.</p></div>
+    <div class="dd no"><div class="tag">Don't say</div><div class="body"><p class="say">Deberías comer menos carbohidratos.</p></div><p class="why">The app never gives health advice. That is Luis's job.</p></div>
+  </div>
+
+  <p class="lbl mt">Every screen has four states · write all four</p>
+  <div class="g4">
+    <div class="box tight"><span class="mm-badge mm-badge-info mm-badge-sm">Empty</span><p class="small mt-s">"Aún no hay registros. Tu primer check-in llega hoy a las 8 pm."</p></div>
+    <div class="box tight"><span class="mm-badge mm-badge-sm">Loading</span><p class="small mt-s">Gray blocks in the shape of the content. No text needed.</p></div>
+    <div class="box tight"><span class="mm-badge mm-badge-danger mm-badge-sm">Error</span><p class="small mt-s">"No pudimos guardar. Revisa tu conexión y toca Reintentar."</p></div>
+    <div class="box tight"><span class="mm-badge mm-badge-success mm-badge-sm">Success</span><p class="small mt-s">"Check-in guardado." Short toast, then it disappears.</p></div>
+  </div>
+  <div class="pf"><span>Words on screen</span><span>10</span></div>
+</section>
+
+<!-- 11 DO & DON'T -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>09</b> · Do &amp; don't</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">The mistakes<br><em>we see most.</em></h2>
+  <p class="sub">Check a new screen against this page before you show it to Luis.</p>
+
+  <div class="g2">
+    <div class="dd do"><div class="tag">Do · one orange action</div><div class="body"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Continuar</button><button class="mm-btn mm-btn-ghost mm-btn-sm" type="button">Después</button></div></div>
+    <div class="dd no"><div class="tag">Don't · orange everywhere</div><div class="body"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Continuar</button><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Después</button><span class="mm-badge mm-badge-solid">Nuevo</span></div></div>
+
+    <div class="dd do"><div class="tag">Do · Barlow for titles</div><div class="body"><span class="bc" style="font-size:26px">Tu semana</span></div></div>
+    <div class="dd no"><div class="tag">Don't · Barlow for paragraphs</div><div class="body"><span class="bc" style="font-size:14px;line-height:1.2">Registra tu peso cada mañana antes de desayunar y después de ir al baño</span></div></div>
+
+    <div class="dd do"><div class="tag">Do · status with a word</div><div class="body"><span class="mm-badge mm-badge-warning">Revisar</span><span class="mm-badge mm-badge-success">Al día</span></div></div>
+    <div class="dd no"><div class="tag">Don't · color alone</div><div class="body"><span style="width:14px;height:14px;border-radius:99px;background:var(--mm-warning)"></span><span style="width:14px;height:14px;border-radius:99px;background:var(--mm-success)"></span></div></div>
+
+    <div class="dd do"><div class="tag">Do · bright orange as fill</div><div class="body"><div style="background:var(--mm-accent);color:var(--mm-on-accent);font-weight:700;padding:8px 12px;border-radius:10px">Semana 4</div><span style="color:var(--mm-accent-text);font-weight:700">texto naranja</span></div></div>
+    <div class="dd no"><div class="tag">Don't · bright orange text on light</div><div class="body"><span style="color:#f37a2b;font-weight:600">texto naranja difícil de leer</span></div></div>
+
+    <div class="dd do"><div class="tag">Do · use library colors</div><div class="body"><span class="small" style="font-family:var(--mm-font-mono)">color: var(--mm-muted)</span></div></div>
+    <div class="dd no"><div class="tag">Don't · invent new grays</div><div class="body"><span class="small" style="font-family:var(--mm-font-mono)">color: #999 · #8a8a8a · #a0a0a0</span></div></div>
+  </div>
+  <div class="pf"><span>Do &amp; don't</span><span>11</span></div>
+</section>
+
+<!-- 12 ACCESSIBILITY -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>10</b> · Accessibility</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Clients are 40+.<br><em>Make it easy to read.</em></h2>
+  <p class="sub">Accessible design is just good design for tired eyes, big thumbs and bright sun. These checks happen before anything ships.</p>
+
+  <div class="g4">
+    <div class="box tight"><p class="bc" style="font-size:38px;color:var(--mm-accent-text)">4.5:1</p><p class="small">Contrast for text</p></div>
+    <div class="box tight"><p class="bc" style="font-size:38px;color:var(--mm-accent-text)">3:1</p><p class="small">For icons and borders</p></div>
+    <div class="box tight"><p class="bc" style="font-size:38px;color:var(--mm-accent-text)">44 px</p><p class="small">Smallest tap target</p></div>
+    <div class="box tight"><p class="bc" style="font-size:38px;color:var(--mm-accent-text)">16 px</p><p class="small">Smallest reading text</p></div>
+  </div>
+
+  <div class="g2 mt">
+    <div class="box">
+      <p class="lbl">Before you ship · checklist</p>
+      <ul class="check">
+        <li>Run the contrast check. All pairs pass.</li>
+        <li>Use the whole screen with only Tab, Enter and arrows.</li>
+        <li>The orange focus ring is visible on every control.</li>
+        <li>Every field has a visible label.</li>
+        <li>Status always has a word, not only a color.</li>
+        <li>Check at 375, 768 and 1280 px wide.</li>
+        <li>Check in dark and in light mode.</li>
+        <li>Nothing scrolls sideways on a phone.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p class="lbl">Built in · you get these for free</p>
+      <ul class="check">
+        <li>Dialogs move focus in and back out.</li>
+        <li>Tabs and menus work with arrow keys.</li>
+        <li>Animations stop when the phone asks for less motion.</li>
+        <li>States use real attributes, so screen readers hear them.</li>
+        <li>A "skip to content" link on every page.</li>
+      </ul>
+      <p class="small mt">Today's result: <b>80 of 80</b> color pairs pass AA. Lowest: 3.05 on a form border, which only needs 3.</p>
+    </div>
+  </div>
+  <div class="pf"><span>Accessibility</span><span>12</span></div>
+</section>
+
+<!-- 13 DEVELOPERS -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>11</b> · For developers</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Two files.<br><em>No build step.</em></h2>
+  <p class="sub">The whole system is one CSS file (18 KB) and one small JS file (3 KB). Plain HTML, Tailwind v4 classes inside. Add two lines and you have the brand.</p>
+
+  <p class="lbl">1 · Load it</p>
+  <div class="code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Briones2-pixel/metabolic-mastery-ui@v1.0.0/dist/mm.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/Briones2-pixel/metabolic-mastery-ui@v1.0.0/dist/mm.js" defer&gt;&lt;/script&gt;</div>
+
+  <div class="g2 mt">
+    <div>
+      <p class="lbl">2 · The naming rules</p>
+      <div class="box tight mm-stack-sm" style="display:grid;gap:6px;font-size:12px">
+        <div><b>mm-</b> prefix on every class: <span class="muted">.mm-btn, .mm-card</span></div>
+        <div><b>Variants</b> add a word: <span class="muted">.mm-btn-primary</span></div>
+        <div><b>States</b> use real attributes: <span class="muted">disabled, aria-invalid, aria-selected, aria-busy</span></div>
+        <div><b>Theme</b>: <span class="muted">data-theme="dark" or "light"</span>, on any element. None = follow the phone.</div>
+        <div><b>Colors</b> only as <span class="muted">var(--mm-…)</span>, never hex.</div>
+      </div>
+    </div>
+    <div>
+      <p class="lbl">3 · Smallest page</p>
+      <div class="code">&lt;html data-theme="dark"&gt;
+&lt;main class="mm-container mm-section"&gt;
+  &lt;h1 class="mm-display"&gt;Tu semana&lt;/h1&gt;
+  &lt;div class="mm-card"&gt;…&lt;/div&gt;
+  &lt;button class="mm-btn mm-btn-primary"&gt;
+    Guardar check-in&lt;/button&gt;
+&lt;/main&gt;</div>
+    </div>
+  </div>
+
+  <p class="lbl mt">4 · Adding or changing a part</p>
+  <div class="flow">
+    <div><b>Edit</b>src/components.css or src/tokens.json</div><span>›</span>
+    <div><b>Build</b>npm run build</div><span>›</span>
+    <div><b>Check</b>npm run contrast</div><span>›</span>
+    <div><b>Release</b>New tag, like v1.0.1</div>
+  </div>
+
+  <div class="g3 mt">
+    <div class="box tight"><p class="h">Code</p><p class="small">github.com/Briones2-pixel/<br>metabolic-mastery-ui</p></div>
+    <div class="box tight"><p class="h">Live examples</p><p class="small">index.html in the repo: every part, both themes, markup to copy.</p></div>
+    <div class="box tight"><p class="h">Questions</p><p class="small">Ask Gerardo before adding a new color or font.</p></div>
+  </div>
+  <div class="pf"><span>For developers</span><span>13</span></div>
+</section>
+
+</body>
+</html>
