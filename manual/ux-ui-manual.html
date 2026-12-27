@@ -16,7 +16,7 @@ html, body { margin: 0; padding: 0; background: #888; }
   break-after: page; page-break-after: always; margin: 0 auto;
 }
 @media screen { .page { margin: 24px auto; box-shadow: 0 6px 30px rgb(0 0 0 / .25); } }
-.page p { margin: 0; }
+:where(.page) p { margin: 0; }
 .ph { display: flex; justify-content: space-between; align-items: baseline; font: 600 10px/1 var(--mm-font-sans); letter-spacing: .02em; color: var(--mm-muted); padding-bottom: 10px; border-bottom: 1px solid var(--mm-subtle); margin-bottom: 26px; }
 .ph b { color: var(--mm-accent-text); font-weight: 700; }
 .pf { position: absolute; left: .66in; right: .66in; bottom: .38in; display: flex; justify-content: space-between; font: 500 10px/1 var(--mm-font-sans); color: var(--mm-muted); }
@@ -49,14 +49,24 @@ html, body { margin: 0; padding: 0; background: #888; }
 .cover .ghost { position: absolute; right: -.35in; top: 3.2in; font: italic 800 330px/.8 var(--mm-font-display); color: var(--mm-raised); z-index: 0; }
 .cover > * { position: relative; z-index: 1; }
 
+/* logo */
+.wm { font-family: var(--mm-font-display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: .01em; color: var(--mm-ink); white-space: nowrap; }
+.wm span { color: var(--mm-accent); }
+.by { display: flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mm-font-sans); color: var(--mm-muted); }
+.g2 > *, .g3 > *, .g4 > * { min-width: 0; }
+.stage { border-radius: 16px; border: 1px solid var(--mm-subtle); background: var(--mm-canvas); color: var(--mm-ink); display: grid; place-content: center; justify-items: center; gap: 16px; padding: 18px; }
+.stage.w { background: #fff; }
+.dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; font-size: 11.5px; margin: 0; }
+.dl dt { font: 500 10.5px/1.6 var(--mm-font-mono); color: var(--mm-ink); } .dl dd { margin: 0; color: var(--mm-muted); }
+
 /* contents */
 .toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; }
-.toc li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--mm-subtle); break-inside: avoid; font-weight: 600; }
+.toc li { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--mm-subtle); break-inside: avoid; font-weight: 600; }
 .toc li b { font: italic 800 17px/1 var(--mm-font-display); color: var(--mm-accent-text); width: 22px; }
 .toc li span { margin-left: auto; color: var(--mm-muted); font-weight: 500; }
 
 /* color */
-.sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--mm-subtle); background: var(--mm-surface); }
+.sw { color: var(--mm-ink); border-radius: 14px; overflow: hidden; border: 1px solid var(--mm-subtle); background: var(--mm-surface); }
 .sw .chip { height: 70px; display: flex; align-items: flex-end; padding: 8px 10px; font: 700 10px/1 var(--mm-font-mono); }
 .sw .info { padding: 8px 10px 10px; }
 .sw .info b { display: block; font-size: 12px; }
@@ -68,7 +78,7 @@ html, body { margin: 0; padding: 0; background: #888; }
 .status b { font-size: 12px; } .status span { font-size: 11px; color: var(--mm-muted); }
 
 /* type */
-.spec { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--mm-subtle); }
+.spec { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--mm-subtle); }
 .spec .k { font: 500 10px/1.4 var(--mm-font-mono); color: var(--mm-muted); }
 .bc { font-family: var(--mm-font-display); font-style: italic; font-weight: 800; text-transform: uppercase; line-height: 1; }
 
@@ -129,8 +139,9 @@ html, body { margin: 0; padding: 0; background: #888; }
   <p class="lbl" style="color:var(--mm-accent)">Metabolic Mastery · Luis Villaseñor</p>
   <h1>UX/UI<span>Design</span>Manual</h1>
   <p class="lead">One look for every screen we build for Luis's clients. Read it once. Use it every time.</p>
+  <div class="by" style="margin-top:34px;gap:14px;font-size:15px">by <img src="../marca-ketogains/web/ketogains-horizontal-white.svg" alt="Ketogains" style="height:42px"></div>
   <div class="meta">
-    <div><b>v1.0</b><span>December 2026</span></div>
+    <div><b>v1.1</b><span>December 2026</span></div>
     <div><b>42 pages</b><span>studied to build it</span></div>
     <div><b>80 / 80</b><span>color pairs pass contrast (AA)</span></div>
   </div>
@@ -155,17 +166,18 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div>
       <p class="lbl">What's inside</p>
       <ol class="toc">
-        <li><b>01</b>Color<span>3</span></li>
-        <li><b>02</b>Type<span>4</span></li>
-        <li><b>03</b>Space &amp; layout<span>5</span></li>
-        <li><b>04</b>Actions &amp; feedback<span>6</span></li>
-        <li><b>05</b>Forms &amp; data<span>7</span></li>
-        <li><b>06</b>Coaching parts<span>8</span></li>
-        <li><b>07</b>Page templates<span>9</span></li>
-        <li><b>08</b>Words on screen<span>10</span></li>
-        <li><b>09</b>Do &amp; don't<span>11</span></li>
-        <li><b>10</b>Accessibility<span>12</span></li>
-        <li><b>11</b>For developers<span>13</span></li>
+        <li><b>01</b>Logo<span>3</span></li>
+        <li><b>02</b>Color<span>5</span></li>
+        <li><b>03</b>Type<span>6</span></li>
+        <li><b>04</b>Space &amp; layout<span>7</span></li>
+        <li><b>05</b>Actions &amp; feedback<span>8</span></li>
+        <li><b>06</b>Forms &amp; data<span>9</span></li>
+        <li><b>07</b>Coaching parts<span>10</span></li>
+        <li><b>08</b>Page templates<span>11</span></li>
+        <li><b>09</b>Words on screen<span>12</span></li>
+        <li><b>10</b>Do &amp; don't<span>13</span></li>
+        <li><b>11</b>Accessibility<span>14</span></li>
+        <li><b>12</b>For developers<span>15</span></li>
       </ol>
     </div>
     <div>
@@ -173,16 +185,89 @@ html, body { margin: 0; padding: 0; background: #888; }
       <div class="mm-stack mm-stack-sm">
         <div class="status"><span class="d" style="background:var(--mm-accent)"></span><div><b>Luis</b><br><span>Checks that a screen feels like the brand.</span></div></div>
         <div class="status"><span class="d" style="background:var(--mm-info)"></span><div><b>Designers</b><br><span>Start every page from these rules and parts.</span></div></div>
-        <div class="status"><span class="d" style="background:var(--mm-success)"></span><div><b>Developers (Bryan)</b><br><span>Build with the library. Page 13 has the code.</span></div></div>
+        <div class="status"><span class="d" style="background:var(--mm-success)"></span><div><b>Developers (Bryan)</b><br><span>Build with the library. Page 15 has the code.</span></div></div>
       </div>
     </div>
   </div>
   <div class="pf"><span>Start here</span><span>2</span></div>
 </section>
 
+<!-- 3 LOGO -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>01</b> · Logo</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Metabolic Mastery leads.<br><em>Ketogains backs it.</em></h2>
+  <p class="sub">Luis decided this on 11 December 2026. The program is called Metabolic Mastery. Ketogains is the name behind it: "by Ketogains".</p>
+
+  <div class="g2">
+    <div class="stage" data-theme="dark" style="height:190px"><div class="wm" style="font-size:38px">Metabolic <span>Mastery</span></div><div class="by">by <img src="../marca-ketogains/web/ketogains-horizontal-white.svg" alt="Ketogains" style="height:30px"></div></div>
+    <div class="stage" style="height:190px"><div class="wm" style="font-size:38px">Metabolic <span style="color:var(--mm-accent-text)">Mastery</span></div><div class="by">by <img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="Ketogains" style="height:30px"></div></div>
+  </div>
+  <p class="small mt-s">Dark background: Ketogains in white. Light background: Ketogains in color, and "Mastery" in the darker orange #A84A0C.</p>
+
+  <p class="lbl mt">Three sizes · pick by the space you have (shown reduced)</p>
+  <div class="g3">
+    <div class="box tight"><div class="stage" data-theme="dark" style="height:92px;gap:9px;padding:8px"><div class="wm" style="font-size:22px">Metabolic <span>Mastery</span></div><div class="by" style="font-size:9px;gap:6px">by <img src="../marca-ketogains/web/ketogains-horizontal-white.svg" alt="Ketogains" style="height:18px"></div></div><p class="h mt-s">Full</p><p class="small">Covers, website footer, proposals, slides.</p></div>
+    <div class="box tight"><div class="stage" data-theme="dark" style="height:92px;gap:7px;padding:8px"><div class="wm" style="font-size:22px">Metabolic <span>Mastery</span></div><div style="font:500 11px/1 var(--mm-font-sans);color:var(--mm-muted)">by Ketogains</div></div><p class="h mt-s">Compact</p><p class="small">App top bar, forms, emails. The words, no symbol.</p></div>
+    <div class="box tight"><div class="stage" data-theme="dark" style="height:92px;padding:8px"><img src="img/mm-tile.png" alt="MM" style="width:62px;border-radius:14px"></div><p class="h mt-s">Tile</p><p class="small">Profile photo and app icon. Never next to the full name.</p></div>
+  </div>
+
+  <p class="lbl mt">Right and wrong</p>
+  <div class="g2">
+    <div class="dd do"><div class="tag">Do · Metabolic Mastery first and bigger</div><div class="body" style="gap:12px"><span class="wm" style="font-size:26px">Metabolic <span style="color:var(--mm-accent-text)">Mastery</span></span><span class="by" style="font-size:12px;gap:8px">by <img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="Ketogains" style="height:30px"></span></div></div>
+    <div class="dd no"><div class="tag">Don't · Ketogains as the main brand</div><div class="body" style="gap:12px"><img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="Ketogains" style="height:42px"><span class="wm" style="font-size:15px">Metabolic Mastery</span></div></div>
+  </div>
+
+  <div class="mm-alert mm-alert-warning mt" role="note"><div><p class="mm-alert-title">Still open</p><p class="mm-alert-body" style="font-size:13px">Metabolic Mastery has no drawn logo yet. The name is set in our title font, and the MM tile is a placeholder. The layouts on this page are a proposal until Luis approves them.</p></div></div>
+  <div class="pf"><span>Logo</span><span>3</span></div>
+</section>
+
+<!-- 4 KETOGAINS -->
+<section class="page" data-theme="light">
+  <div class="ph"><span><b>01</b> · Logo</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">The Ketogains logo.<br><em>Use it as it is.</em></h2>
+  <p class="sub">This logo already has its own official manual. We place it. We never redraw it, recolor it or retype it.</p>
+
+  <div class="g3">
+    <div><div class="stage w" style="height:112px"><img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="Ketogains horizontal" style="width:176px"></div><p class="small mt-s"><b>Horizontal</b> · our normal choice</p></div>
+    <div><div class="stage w" style="height:112px"><img src="../marca-ketogains/web/ketogains-vertical.svg" alt="Ketogains vertical" style="width:158px"></div><p class="small mt-s"><b>Vertical</b> · for square spaces</p></div>
+    <div><div class="stage w" style="height:112px"><img src="../marca-ketogains/web/ketogains-mark.svg" alt="Ketogains symbol" style="height:72px"></div><p class="small mt-s"><b>Symbol</b> · only if the name is nearby</p></div>
+  </div>
+
+  <div class="g2 mt">
+    <div class="box">
+      <p class="lbl">Official colors</p>
+      <div class="g4" style="gap:8px">
+        <div><i style="display:block;height:44px;border-radius:10px;background:#e73c30"></i><p class="small mt-s"><b>Red</b><br>#E73C30<br>179 C</p></div>
+        <div><i style="display:block;height:44px;border-radius:10px;background:#ef4b24"></i><p class="small mt-s"><b>Red orange</b><br>#EF4B24<br>172 C</p></div>
+        <div><i style="display:block;height:44px;border-radius:10px;background:#f36b21"></i><p class="small mt-s"><b>Orange</b><br>#F36B21<br>1505 C</p></div>
+        <div><i style="display:block;height:44px;border-radius:10px;background:#717372"></i><p class="small mt-s"><b>Gray</b><br>#717372<br>424 C</p></div>
+      </div>
+      <p class="small mt-s">Only inside this logo. Our buttons and pages stay #F37A2B. The last line is the Pantone number, for print.</p>
+    </div>
+    <div class="box">
+      <p class="lbl">Space and size</p>
+      <div class="stage w" style="height:84px;padding:0"><div style="border:1px dashed var(--mm-accent-graphic);padding:15px"><img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="" style="width:146px;display:block"></div></div>
+      <p class="small mt-s"><b>Clear space:</b> keep the height of the K free on every side.<br><b>Smallest size:</b> 160 px wide on screen. If you have less space, write "by Ketogains" in words.</p>
+    </div>
+  </div>
+
+  <div class="g2 mt">
+    <div class="dd do"><div class="tag">Do · white on dark, color on light</div><div class="body" style="padding:0;gap:0;flex-wrap:nowrap"><div style="flex:1;background:#16181a;padding:20px 16px"><img src="../marca-ketogains/web/ketogains-horizontal-white.svg" alt="" style="width:100%;display:block"></div><div style="flex:1;background:#fff;padding:20px 16px"><img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="" style="width:100%;display:block"></div></div></div>
+    <div class="dd no"><div class="tag">Don't · color on dark or on orange</div><div class="body" style="padding:0;gap:0;flex-wrap:nowrap"><div style="flex:1;background:#16181a;padding:20px 16px"><img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="" style="width:100%;display:block"></div><div style="flex:1;background:#f37a2b;padding:20px 16px"><img src="../marca-ketogains/web/ketogains-horizontal.svg" alt="" style="width:100%;display:block"></div></div></div>
+  </div>
+
+  <div class="g2 mt">
+    <div class="box tight"><p class="h">Which file to use</p>
+      <dl class="dl"><dt>web/*.svg</dt><dd>Websites and the app. Always sharp.</dd><dt>web/*.png</dt><dd>Slides, documents, email.</dd><dt>original/…/PDF</dt><dd>Print shops.</dd><dt>original/…/AI</dt><dd>Designers with Illustrator.</dd></dl></div>
+    <div class="box tight"><p class="h">Leave these alone</p><p class="small">The kit also has lime, pink, blue and baby blue logos. Don't use them for Metabolic Mastery.</p><p class="small mt-s">Its font, Montserrat, is for Ketogains only. Our pages keep Barlow and Inter.</p></div>
+  </div>
+  <p class="small mt-s">Shapes, colors and font come from the Ketogains identity manual. The clear space, smallest size and do/don't rules are ours. Samples here are reduced.</p>
+  <div class="pf"><span>Logo</span><span>4</span></div>
+</section>
+
 <!-- 3 COLOR -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>01</b> · Color</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>02</b> · Color</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Carbon, paper<br><em>and one orange.</em></h2>
   <p class="sub">Every color has a job. Use the job name in code (like <b>accent</b> or <b>muted</b>), never a raw hex value. Then dark and light mode work by themselves.</p>
 
@@ -227,12 +312,12 @@ html, body { margin: 0; padding: 0; background: #888; }
   </div>
 
   <div class="mm-alert mm-alert-warning mt" role="note"><div><p class="mm-alert-title">One rule people forget</p><p class="mm-alert-body">On light backgrounds, orange <b>words</b> use #A84A0C. Bright orange #F37A2B is too faint for text there. It stays for buttons and bars.</p></div></div>
-  <div class="pf"><span>Color</span><span>3</span></div>
+  <div class="pf"><span>Color</span><span>5</span></div>
 </section>
 
 <!-- 4 TYPE -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>02</b> · Type</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>03</b> · Type</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Two fonts.<br><em>Clear jobs.</em></h2>
   <p class="sub">Barlow Condensed shouts. Inter explains. Never swap them.</p>
 
@@ -264,12 +349,12 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div class="box tight"><p class="h">Body never in capitals</p><p class="small">Capitals only belong to Barlow titles.</p></div>
     <div class="box tight"><p class="h">16 px minimum</p><p class="small">For anything a client reads on the phone.</p></div>
   </div>
-  <div class="pf"><span>Type</span><span>4</span></div>
+  <div class="pf"><span>Type</span><span>6</span></div>
 </section>
 
 <!-- 5 SPACE & LAYOUT -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>03</b> · Space &amp; layout</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>04</b> · Space &amp; layout</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Everything sits<br><em>on a 4 px grid.</em></h2>
   <p class="sub">Spacing, corners and screen sizes come from a short fixed list. If a number isn't on this page, don't use it.</p>
 
@@ -307,12 +392,12 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div class="box tight"><p class="h">Page edges</p><p class="small">16 px on phones, up to 28 px on desktop.</p></div>
     <div class="box tight"><p class="h">Orange edge</p><p class="small">A 4 px orange left border marks a step or a key note.</p></div>
   </div>
-  <div class="pf"><span>Space &amp; layout</span><span>5</span></div>
+  <div class="pf"><span>Space &amp; layout</span><span>7</span></div>
 </section>
 
 <!-- 6 ACTIONS & FEEDBACK -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>04</b> · Actions &amp; feedback</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>05</b> · Actions &amp; feedback</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">One orange button<br><em>per screen.</em></h2>
   <p class="sub">These are the real library parts. Left: how it looks. Right: when to use it and its class name.</p>
 
@@ -328,21 +413,21 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div class="use"><b>Progress</b><p>How far along: program weeks, check-in rate, a goal. Always show the number too.</p><code>.mm-progress · --value</code></div></div>
   <div class="comp"><div class="demo"><span class="mm-spinner" role="status" aria-label="Cargando"></span><div class="mm-skeleton mm-skeleton-text" style="width:160px"></div><div class="mm-toast mm-toast-success" style="position:static">Check-in guardado</div></div>
     <div class="use"><b>Loading and toasts</b><p>Spinner for short waits, gray blocks for loading lists. Toast confirms a save, then leaves.</p><code>.mm-spinner · .mm-skeleton · MM.toast()</code></div></div>
-  <div class="pf"><span>Actions &amp; feedback</span><span>6</span></div>
+  <div class="pf"><span>Actions &amp; feedback</span><span>8</span></div>
 </section>
 
 <!-- 7 FORMS & DATA -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>05</b> · Forms &amp; data</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>06</b> · Forms &amp; data</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Ask little.<br><em>Show numbers big.</em></h2>
   <p class="sub">Forms ask one thing at a time with a clear label. Data shows the number first and the label under it.</p>
 
   <div class="g2">
-    <div class="box mm-stack">
+    <div class="box mm-stack" style="gap:6px;padding:12px 16px">
       <p class="lbl">Fields · label on top, help below</p>
       <div class="mm-field"><label class="mm-label mm-required" for="f1">Nombre completo</label><input class="mm-input" id="f1" value="Ana García"><p class="mm-help">Como aparece en tu identificación.</p></div>
       <div class="mm-field"><label class="mm-label" for="f2">Correo</label><input class="mm-input" id="f2" value="ana@gmail" aria-invalid="true"><p class="mm-error">Falta el final, como gmail.com.</p></div>
-      <label class="mm-switch"><input type="checkbox" role="switch" checked> Recordatorios por WhatsApp</label>
+      <label class="mm-switch"><input type="checkbox" role="switch" checked> Recordatorios por mensaje de texto</label>
       <label class="mm-check"><input type="checkbox" checked> Acepto compartir mis registros con Luis</label>
     </div>
     <div class="mm-stack">
@@ -360,7 +445,7 @@ html, body { margin: 0; padding: 0; background: #888; }
     </div>
   </div>
 
-  <div class="box mt">
+  <div class="box" style="margin-top:12px;padding:12px 16px">
     <p class="lbl">Tables · for Luis's board, not for clients on phones</p>
     <div class="mm-table-wrap"><table class="mm-table mm-table-compact">
       <thead><tr><th>Cliente</th><th>Semana</th><th>Registros</th><th>Estado</th></tr></thead>
@@ -371,17 +456,17 @@ html, body { margin: 0; padding: 0; background: #888; }
       </tbody></table></div>
   </div>
 
-  <div class="g3 mt">
+  <div class="g3" style="margin-top:12px">
     <div class="box tight"><p class="h">Labels always visible</p><p class="small">Never use the placeholder as the label.</p></div>
     <div class="box tight"><p class="h">Errors say the fix</p><p class="small">"Falta el final" beats "Correo inválido".</p></div>
     <div class="box tight"><p class="h">Units on every number</p><p class="small">lb, %, horas. Never a bare number.</p></div>
   </div>
-  <div class="pf"><span>Forms &amp; data</span><span>7</span></div>
+  <div class="pf"><span>Forms &amp; data</span><span>9</span></div>
 </section>
 
 <!-- 8 COACHING PARTS -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>06</b> · Coaching parts</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>07</b> · Coaching parts</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Parts made for<br><em>this program.</em></h2>
   <p class="sub">These are unique to Metabolic Mastery. Use them for the client's phone screens and the onboarding path.</p>
 
@@ -396,11 +481,11 @@ html, body { margin: 0; padding: 0; background: #888; }
       <div class="box" data-theme="dark" style="background:var(--mm-canvas)">
         <p class="lbl" style="color:var(--mm-accent)">Check-in chat · .mm-chat</p>
         <div class="mm-chat">
-          <div class="mm-msg"><span class="mm-msg-time">8:00</span><div class="mm-bubble">Buenas noches Ana. ¿Cuántas horas dormiste?</div></div>
-          <div class="mm-msg"><span class="mm-msg-time">8:02</span><div class="mm-bubble mm-bubble-me">7 y media</div></div>
-          <div class="mm-msg"><span class="mm-msg-time">8:02</span><div class="mm-bubble">Anotado. ¿Energía del 1 al 5?</div></div>
+          <div class="mm-msg"><span class="mm-msg-time">8:00</span><div class="mm-bubble mm-bubble-me">Hola, ¿dónde lleno mi check-in?</div></div>
+          <div class="mm-msg"><span class="mm-msg-time">8:01</span><div class="mm-bubble">Hola Ana. Aquí, en tu página privada: [link]</div></div>
+          <div class="mm-msg"><span class="mm-msg-time">8:06</span><div class="mm-bubble">Listo, recibido. Luis lo ve antes de su llamada.</div></div>
         </div>
-        <p class="small" style="margin-top:8px">Client's messages are orange. The assistant only asks and records. It never gives advice.</p>
+        <p class="small" style="margin-top:8px">Client's messages are orange. The chat carries the link, never health numbers. It never gives advice.</p>
       </div>
       <div class="box">
         <p class="lbl">Step ladder · .mm-steps</p>
@@ -417,16 +502,16 @@ html, body { margin: 0; padding: 0; background: #888; }
   <div class="flow">
     <div><b>Instagram</b>Reels y stories</div><span>›</span>
     <div><b>Solicitud</b>Formulario web</div><span>›</span>
-    <div><b>Llamada</b>Con Luis</div><span>›</span>
+    <div><b>Llamada</b>30 minutos</div><span>›</span>
     <div><b>Pago</b>Programa privado</div><span>›</span>
-    <div><b>8 semanas</b>Check-ins diarios</div>
+    <div><b>8 semanas</b>Con Luis</div>
   </div>
-  <div class="pf"><span>Coaching parts</span><span>8</span></div>
+  <div class="pf"><span>Coaching parts</span><span>10</span></div>
 </section>
 
 <!-- 9 PAGE TEMPLATES -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>07</b> · Page templates</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>08</b> · Page templates</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Start every page<br><em>from one of three.</em></h2>
   <p class="sub">Almost every screen we build is one of these. Pick the closest, then fill it with library parts.</p>
 
@@ -471,21 +556,21 @@ html, body { margin: 0; padding: 0; background: #888; }
       <div><b>4 · Action</b>One orange button</div>
     </div>
   </div>
-  <div class="pf"><span>Page templates</span><span>9</span></div>
+  <div class="pf"><span>Page templates</span><span>11</span></div>
 </section>
 
 <!-- 10 WORDS -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>08</b> · Words on screen</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>09</b> · Words on screen</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Write like Luis<br><em>talks to a client.</em></h2>
-  <p class="sub">Spanish, "tú", short and direct. The screen tells people what happened and what to do next.</p>
+  <p class="sub">English and Spanish from day one. In Spanish use "tú". Short and direct. The screen tells people what happened and what to do next.</p>
 
   <div class="g2">
     <div class="dd do"><div class="tag">Say</div><div class="body"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Guardar check-in</button></div><p class="why">Buttons name the action.</p></div>
     <div class="dd no"><div class="tag">Don't say</div><div class="body"><button class="mm-btn mm-btn-primary mm-btn-sm" type="button">Enviar</button></div><p class="why">"Enviar" what? The client has to guess.</p></div>
     <div class="dd do"><div class="tag">Say</div><div class="body"><p class="say">Falta el final del correo, como gmail.com.</p></div><p class="why">Errors say how to fix it.</p></div>
     <div class="dd no"><div class="tag">Don't say</div><div class="body"><p class="say">Error 422: formato inválido.</p></div><p class="why">Codes and blame scare people.</p></div>
-    <div class="dd do"><div class="tag">Say</div><div class="body"><p class="say">Anotado. Tu promedio de sueño esta semana: 7.1 h.</p></div><p class="why">The assistant records and shows numbers.</p></div>
+    <div class="dd do"><div class="tag">Say</div><div class="body"><p class="say">Tu check-in está listo. Míralo en tu página privada.</p></div><p class="why">In chat, send the link. Numbers live on the private page.</p></div>
     <div class="dd no"><div class="tag">Don't say</div><div class="body"><p class="say">Deberías comer menos carbohidratos.</p></div><p class="why">The app never gives health advice. That is Luis's job.</p></div>
   </div>
 
@@ -496,12 +581,12 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div class="box tight"><span class="mm-badge mm-badge-danger mm-badge-sm">Error</span><p class="small mt-s">"No pudimos guardar. Revisa tu conexión y toca Reintentar."</p></div>
     <div class="box tight"><span class="mm-badge mm-badge-success mm-badge-sm">Success</span><p class="small mt-s">"Check-in guardado." Short toast, then it disappears.</p></div>
   </div>
-  <div class="pf"><span>Words on screen</span><span>10</span></div>
+  <div class="pf"><span>Words on screen</span><span>12</span></div>
 </section>
 
 <!-- 11 DO & DON'T -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>09</b> · Do &amp; don't</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>10</b> · Do &amp; don't</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">The mistakes<br><em>we see most.</em></h2>
   <p class="sub">Check a new screen against this page before you show it to Luis.</p>
 
@@ -521,13 +606,13 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div class="dd do"><div class="tag">Do · use library colors</div><div class="body"><span class="small" style="font-family:var(--mm-font-mono)">color: var(--mm-muted)</span></div></div>
     <div class="dd no"><div class="tag">Don't · invent new grays</div><div class="body"><span class="small" style="font-family:var(--mm-font-mono)">color: #999 · #8a8a8a · #a0a0a0</span></div></div>
   </div>
-  <div class="pf"><span>Do &amp; don't</span><span>11</span></div>
+  <div class="pf"><span>Do &amp; don't</span><span>13</span></div>
 </section>
 
 <!-- 12 ACCESSIBILITY -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>10</b> · Accessibility</span><span>Metabolic Mastery · UX/UI Manual</span></div>
-  <h2 class="ttl">Clients are 40+.<br><em>Make it easy to read.</em></h2>
+  <div class="ph"><span><b>11</b> · Accessibility</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <h2 class="ttl">Clients are 40 to 55.<br><em>Make it easy to read.</em></h2>
   <p class="sub">Accessible design is just good design for tired eyes, big thumbs and bright sun. These checks happen before anything ships.</p>
 
   <div class="g4">
@@ -558,17 +643,17 @@ html, body { margin: 0; padding: 0; background: #888; }
         <li>Tabs and menus work with arrow keys.</li>
         <li>Animations stop when the phone asks for less motion.</li>
         <li>States use real attributes, so screen readers hear them.</li>
-        <li>A "skip to content" link on every page.</li>
+        <li>A ready-made "skip to content" link (.mm-skip).</li>
       </ul>
       <p class="small mt">Today's result: <b>80 of 80</b> color pairs pass AA. Lowest: 3.05 on a form border, which only needs 3.</p>
     </div>
   </div>
-  <div class="pf"><span>Accessibility</span><span>12</span></div>
+  <div class="pf"><span>Accessibility</span><span>14</span></div>
 </section>
 
 <!-- 13 DEVELOPERS -->
 <section class="page" data-theme="light">
-  <div class="ph"><span><b>11</b> · For developers</span><span>Metabolic Mastery · UX/UI Manual</span></div>
+  <div class="ph"><span><b>12</b> · For developers</span><span>Metabolic Mastery · UX/UI Manual</span></div>
   <h2 class="ttl">Two files.<br><em>No build step.</em></h2>
   <p class="sub">The whole system is one CSS file (18 KB) and one small JS file (3 KB). Plain HTML, Tailwind v4 classes inside. Add two lines and you have the brand.</p>
 
@@ -603,7 +688,7 @@ html, body { margin: 0; padding: 0; background: #888; }
   <div class="flow">
     <div><b>Edit</b>src/components.css or src/tokens.json</div><span>›</span>
     <div><b>Build</b>npm run build</div><span>›</span>
-    <div><b>Check</b>npm run contrast</div><span>›</span>
+    <div><b>Check</b>node scripts/contrast.mjs</div><span>›</span>
     <div><b>Release</b>New tag, like v1.0.1</div>
   </div>
 
@@ -612,7 +697,7 @@ html, body { margin: 0; padding: 0; background: #888; }
     <div class="box tight"><p class="h">Live examples</p><p class="small">index.html in the repo: every part, both themes, markup to copy.</p></div>
     <div class="box tight"><p class="h">Questions</p><p class="small">Ask Gerardo before adding a new color or font.</p></div>
   </div>
-  <div class="pf"><span>For developers</span><span>13</span></div>
+  <div class="pf"><span>For developers</span><span>15</span></div>
 </section>
 
 </body>
